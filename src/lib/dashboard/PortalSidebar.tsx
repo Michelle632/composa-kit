@@ -166,17 +166,18 @@ export function PortalSidebar({
   const hidePop = () => { popTimer.current = setTimeout(() => setPop(null), 120); };
   useEffect(() => { if (!rail) setPop(null); }, [rail]);
 
-  /* ── Resize: drag the right edge, double-click resets, arrows / Home / End from the keyboard ── */
+  /* ── Resize: drag the inner edge, double-click resets, arrows / Home / End from the keyboard ── */
   const startResize = (e: PointerEvent) => {
     if (rail || drawer || e.button !== 0) return;
     e.preventDefault();
     const startX = e.clientX, startW = width;
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
     let raw = startW, frame = 0;
     setResizing(true);
     document.body.style.cursor = "col-resize";
     document.body.style.userSelect = "none";
     const move = (ev: globalThis.PointerEvent) => {
-      raw = startW + ev.clientX - startX;
+      raw = startW + (rtl ? startX - ev.clientX : ev.clientX - startX);
       if (!frame) frame = requestAnimationFrame(() => { frame = 0; setWidth(clamp(raw)); });
     };
     const up = () => {
@@ -195,7 +196,8 @@ export function PortalSidebar({
   };
   const setAndSave = (w: number) => { const v = clamp(w); setWidth(v); writeStore(storageKey, { width: v }); };
   const onResizerKey = (e: KeyboardEvent) => {
-    const step = e.shiftKey ? 40 : 16;
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    const step = (e.shiftKey ? 40 : 16) * (rtl ? -1 : 1);
     const next = { ArrowLeft: width - step, ArrowRight: width + step, Home: minWidth, End: maxWidth }[e.key];
     if (next === undefined) return;
     e.preventDefault();
@@ -397,7 +399,7 @@ export function PortalSidebar({
     return (
       <div className={cn("fixed inset-0 z-50", !open && "pointer-events-none")} style={vars} aria-hidden={!open}>
         <div onClick={() => onOpenChange?.(false)} className={cn("absolute inset-0 bg-zinc-950/45 transition-opacity duration-300", open ? "opacity-100" : "opacity-0")} />
-        <aside className={cn("absolute inset-y-0 left-0 max-w-[85vw] transition-transform duration-300 ease-[cubic-bezier(.2,0,0,1)]", open ? "translate-x-0" : "-translate-x-full", className)} style={{ width }}>{card}</aside>
+        <aside className={cn("absolute inset-y-0 start-0 max-w-[85vw] transition-transform duration-300 ease-[cubic-bezier(.2,0,0,1)]", open ? "translate-x-0" : "-translate-x-full [&:dir(rtl)]:translate-x-full", className)} style={{ width }}>{card}</aside>
       </div>
     );
 
@@ -410,7 +412,7 @@ export function PortalSidebar({
         <div role="separator" aria-orientation="vertical" aria-label="Resize sidebar" aria-valuemin={minWidth} aria-valuemax={maxWidth} aria-valuenow={width}
           tabIndex={rail ? -1 : 0} aria-hidden={rail || undefined} title="Drag to resize · double-click to reset"
           onPointerDown={startResize} onDoubleClick={() => setAndSave(defaultWidth)} onKeyDown={onResizerKey}
-          className={cn("absolute inset-y-3 -right-1.5 z-10 w-3 outline-none after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:rounded-full after:transition-colors focus-visible:after:bg-[var(--ui-primary)]",
+          className={cn("absolute inset-y-3 -end-1.5 z-10 w-3 outline-none after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:rounded-full after:transition-colors focus-visible:after:bg-[var(--ui-primary)]",
             rail ? "pointer-events-none" : "cursor-col-resize hover:after:bg-[var(--ui-primary)]", resizing && "after:bg-[var(--ui-primary)]")} />
       )}
       <button type="button" onClick={() => setCollapsed(!isCollapsed)} aria-label={rail ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!rail}
