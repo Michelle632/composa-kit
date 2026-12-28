@@ -8,8 +8,11 @@ const control = "inline-flex items-center gap-2 rounded-[var(--ui-radius)] borde
 const HEIGHT = { sm: "h-8 px-2.5", md: "h-10 px-3" };
 
 export interface Option {
+  /** Value passed to `onChange` when the option is picked */
   value: string;
+  /** Text of the option; also what the search box matches */
   label: string;
+  /** Icon name or node before the label */
   icon?: IconName | ReactNode;
   /** Small count/hint shown on the right */
   hint?: string | number;
@@ -19,15 +22,21 @@ const toOptions = (opts: (string | Option)[]): Option[] => opts.map((o) => (type
 /* ─────────────────────────── Search ─────────────────────────── */
 
 export interface SearchInputProps {
+  /** Controlled text; leave it out and use `defaultValue` for an uncontrolled field */
   value?: string;
+  /** Initial text when `value` is not set (default empty) */
   defaultValue?: string;
+  /** Called with the text as it changes, or after the `debounce` delay */
   onChange?: (value: string) => void;
+  /** Placeholder text (default "Search…") */
   placeholder?: string;
   /** Shows a keyboard hint like ⌘K and focuses the field on that key */
   shortcut?: string;
   /** Wait this many ms after typing stops before calling onChange */
   debounce?: number;
+  /** Height of the field (default "md") */
   size?: "sm" | "md";
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -68,19 +77,29 @@ export function SearchInput({ value, defaultValue = "", onChange, placeholder = 
 /* ─────────────────────────── Select ─────────────────────────── */
 
 export interface SelectProps {
+  /** Options, in order; a plain string is both the value and the label */
   options: (string | Option)[];
+  /** Controlled value; leave it out and use `defaultValue` for an uncontrolled select */
   value?: string;
+  /** Value selected at first when `value` is not set */
   defaultValue?: string;
+  /** Called with the value of the picked option */
   onChange?: (value: string) => void;
+  /** Text shown while nothing is selected (default "Select…") */
   placeholder?: string;
   /** Label shown inside the trigger before the value, e.g. "Status:" */
   prefix?: string;
+  /** Icon name, shown at the start of the trigger */
   icon?: IconName;
+  /** Height of the trigger (default "md") */
   size?: "sm" | "md";
+  /** Show a search box above the options (default false) */
   searchable?: boolean;
+  /** Extra classes for the trigger button */
   className?: string;
   /** id of the trigger button: lets a <label htmlFor> (or FormItem) name the select */
   id?: string;
+  /** The list cannot be opened */
   disabled?: boolean;
   /** Marks the field invalid for assistive tech and styles the border red */
   invalid?: boolean;
@@ -152,14 +171,23 @@ export function Select({ options, value, defaultValue, onChange, placeholder = "
 /* ─────────────────────────── Multi select ─────────────────────────── */
 
 export interface MultiSelectProps {
+  /** Options, in order; a plain string is both the value and the label */
   options: (string | Option)[];
+  /** Controlled list of selected values; leave it out and use `defaultValue` for an uncontrolled select */
   value?: string[];
+  /** Values selected at first when `value` is not set (default none) */
   defaultValue?: string[];
+  /** Called with every selected value when one is added or removed */
   onChange?: (value: string[]) => void;
+  /** Text of the trigger (default "Filter") */
   label?: string;
+  /** Icon name, shown at the start of the trigger (default "filter") */
   icon?: IconName;
+  /** Height of the trigger (default "md") */
   size?: "sm" | "md";
+  /** Show a search box above the options (default true) */
   searchable?: boolean;
+  /** Extra classes for the trigger button */
   className?: string;
 }
 
@@ -216,14 +244,21 @@ export function MultiSelect({ options, value, defaultValue = [], onChange, label
 /* ─────────────────────────── Segmented control ─────────────────────────── */
 
 export interface SegmentedControlProps {
+  /** Options, in order; a plain string is both the value and the label */
   options: (string | Option)[];
+  /** Controlled value; leave it out and use `defaultValue` for an uncontrolled control */
   value?: string;
+  /** Value selected at first when `value` is not set (default: the first option) */
   defaultValue?: string;
+  /** Called with the value of the picked option */
   onChange?: (value: string) => void;
+  /** Height of the control (default "md") */
   size?: "sm" | "md";
+  /** Fill the width of the container (default false) */
   fullWidth?: boolean;
   /** Accessible name for the group, e.g. "Package manager". */
   label?: string;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -265,18 +300,27 @@ export function SegmentedControl({ options, value, defaultValue, onChange, size 
 /* ─────────────────────────── Status tabs ─────────────────────────── */
 
 export interface StatusTab {
+  /** Value passed to `onChange` when the tab is picked */
   value: string;
+  /** Text of the tab */
   label: string;
+  /** Number of rows with this status; when missing, the "cards" variant shows a dash */
   count?: number;
   /** Dot color: a Tailwind-free CSS color */
   color?: string;
 }
 export interface StatusTabsProps {
+  /** Tabs, in order */
   tabs: StatusTab[];
+  /** Controlled value; leave it out and use `defaultValue` for uncontrolled tabs */
   value?: string;
+  /** Tab selected at first when `value` is not set (default: the first tab) */
   defaultValue?: string;
+  /** Called with the value of the picked tab */
   onChange?: (value: string) => void;
+  /** "underline" is a tab bar (default), "pills" are rounded buttons, "cards" are tiles with a large count */
   variant?: "underline" | "pills" | "cards";
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -325,16 +369,23 @@ export function StatusTabs({ tabs, value, defaultValue, onChange, variant = "und
 /* ─────────────────────────── Date range ─────────────────────────── */
 
 export interface DateRange {
+  /** First day of the range */
   from: Date;
+  /** Last day of the range, included */
   to: Date;
 }
 export interface DateRangePickerProps {
+  /** Range to show; a new value updates the picker */
   value?: DateRange;
+  /** Called with the new range, and the preset key when it came from a preset */
   onChange?: (range: DateRange, preset?: string) => void;
   /** Preset keys to offer, in order */
   presets?: string[];
+  /** Preset selected at first when `value` is not set (default "Last 30 days") */
   defaultPreset?: string;
+  /** Height of the trigger (default "md") */
   size?: "sm" | "md";
+  /** Extra classes for the trigger button */
   className?: string;
 }
 
@@ -401,8 +452,11 @@ export function DateRangePicker({ value, onChange, presets = Object.keys(DATE_PR
 /* ─────────────────────────── Filter chips ─────────────────────────── */
 
 export interface FilterChip {
+  /** Unique id, passed to `onRemove` */
   key: string;
+  /** Name of the filter, shown before the value */
   label: string;
+  /** Value of the filter, as text */
   value: string;
 }
 export function FilterChips({ chips, onRemove, onClear, className }: { chips: FilterChip[]; onRemove?: (key: string) => void; onClear?: () => void; className?: string }) {
@@ -434,6 +488,7 @@ export interface FilterBarProps {
   activeCount?: number;
   /** Chips row under the bar */
   chips?: ReactNode;
+  /** Extra classes for the root element */
   className?: string;
 }
 
