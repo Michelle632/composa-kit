@@ -48,7 +48,7 @@ export { NumberInput as InputNumber } from "./dashboard/FormControls";
 
 // antd parity: data entry, display and navigation
 export { AutoComplete, Cascader, ColorPicker, Mentions, Transfer, Tree, moveTreeNode, TreeSelect, type AutoCompleteProps, type CascaderOption, type CascaderProps, type CascaderSingleProps, type CascaderMultipleProps, type TransferDirection, type ColorPickerProps, type MentionsProps, type TransferItem, type TransferProps, type TreeNode, type TreeProps, type TreeDropPosition, type TreeSelectProps } from "./components/DataEntry";
-export { Upload, formatBytes, matchesAccept, type UploadProps, type UploadFile, type UploadStatus, type UploadContext } from "./components/Upload";
+export { Upload, formatBytes, matchesAccept, type FormatBytesOptions, type UploadProps, type UploadFile, type UploadStatus, type UploadContext } from "./components/Upload";
 export { Calendar, Carousel, QRCode, encodeQR, Statistic, Countdown, Timeline, Watermark, Masonry, Splitter, Anchor, Menu, FloatButton, Affix, notification, Layout, type CalendarProps, type CarouselProps, type QRCodeProps, type StatisticProps, type CountdownProps, type TimelineItem, type TimelineProps, type WatermarkProps, type MasonryProps, type SplitterProps, type AnchorItem, type AnchorProps, type MenuNode, type MenuProps, type FloatButtonProps, type FloatButtonGroupProps, type AffixProps, type NotificationArgs, type SiderProps } from "./components/Display";
 
 // Combobox, Sheet, empty-state presets, code block, Sonner-style toaster, inline edit
