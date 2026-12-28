@@ -62,17 +62,17 @@ export function DatePicker({ value, defaultValue = null, onChange, placeholder =
         <Icon name="calendar" size={16} className="shrink-0 text-zinc-400" />
         <span className={cn("flex-1 truncate", !inner && "text-zinc-400")}>{inner ? new Intl.DateTimeFormat(locale, format).format(inner) : placeholder}</span>
         {allowClear && inner && !disabled && (
-          <span role="button" tabIndex={-1} aria-label="Clear" onClick={(e) => { e.stopPropagation(); pick(null); }} className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"><Icon name="x" size={14} /></span>
+          <span role="button" tabIndex={-1} aria-label={tr("Clear")} onClick={(e) => { e.stopPropagation(); pick(null); }} className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"><Icon name="x" size={14} /></span>
         )}
       </button>
       {open && (
         <div role="dialog" className={cn(panel, "w-72")}>
           <div className="mb-2 flex items-center justify-between">
-            <button type="button" onClick={() => shift(-1)} aria-label="Previous" className="flex size-8 items-center justify-center rounded-md text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800">‹</button>
+            <button type="button" onClick={() => shift(-1)} aria-label={tr("Previous")} className="flex size-8 items-center justify-center rounded-md text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800">‹</button>
             <button type="button" onClick={() => setMode(mode === "days" ? "months" : "days")} className="rounded-md px-2 py-1 text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800">
               {mode === "days" ? new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(view) : view.getFullYear()}
             </button>
-            <button type="button" onClick={() => shift(1)} aria-label="Next" className="flex size-8 items-center justify-center rounded-md text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800">›</button>
+            <button type="button" onClick={() => shift(1)} aria-label={tr("Next")} className="flex size-8 items-center justify-center rounded-md text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800">›</button>
           </div>
           {mode === "days" ? (
             <div className="grid grid-cols-7 gap-0.5 text-center text-sm">
@@ -156,15 +156,15 @@ export function TimePicker({ value, defaultValue = null, onChange, placeholder =
         <Icon name="clock" size={16} className="shrink-0 text-zinc-400" />
         <span className={cn("flex-1 truncate tabular-nums", !inner && "text-zinc-400")}>{inner ? display(inner, use12Hours) : placeholder}</span>
         {allowClear && inner && !disabled && (
-          <span role="button" tabIndex={-1} aria-label="Clear" onClick={(e) => { e.stopPropagation(); setInner(null); onChange?.(null); }} className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"><Icon name="x" size={14} /></span>
+          <span role="button" tabIndex={-1} aria-label={tr("Clear")} onClick={(e) => { e.stopPropagation(); setInner(null); onChange?.(null); }} className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"><Icon name="x" size={14} /></span>
         )}
       </button>
       {open && (
         <div className={cn(panel, "flex gap-1 p-1.5")}>
-          <div className={col} role="listbox" aria-label="Hour">
+          <div className={col} role="listbox" aria-label={tr("Hour")}>
             {Array.from({ length: 24 }, (_, i) => <button key={i} type="button" onClick={() => set(i, Number.isNaN(m) ? 0 : m)} className={cell(i === h)}>{pad(i)}</button>)}
           </div>
-          <div className={cn(col, "border-s border-zinc-100 ps-1 dark:border-zinc-800")} role="listbox" aria-label="Minute">
+          <div className={cn(col, "border-s border-zinc-100 ps-1 dark:border-zinc-800")} role="listbox" aria-label={tr("Minute")}>
             {Array.from({ length: 60 / minuteStep }, (_, i) => i * minuteStep).map((mm) => <button key={mm} type="button" onClick={() => set(Number.isNaN(h) ? 9 : h, mm)} className={cell(mm === m)}>{pad(mm)}</button>)}
           </div>
         </div>
