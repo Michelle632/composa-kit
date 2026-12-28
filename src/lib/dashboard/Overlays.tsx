@@ -68,9 +68,13 @@ export type MenuItem =
   | { type: "label"; label: string };
 
 export interface DropdownMenuProps {
+  /** The element that toggles the menu when clicked. */
   trigger: Trigger;
+  /** Menu actions, labels, and dividers in display order. */
   items: MenuItem[];
+  /** Which edge of the trigger the menu aligns with. Defaults to "end". */
   align?: "start" | "end";
+  /** Additional CSS classes for the menu panel. */
   className?: string;
 }
 
@@ -120,9 +124,13 @@ export function DropdownMenu({ trigger, items, align = "end", className }: Dropd
 /* ─────────────────────────── Tooltip ─────────────────────────── */
 
 export interface TooltipProps {
+  /** Content displayed inside the tooltip. */
   content: ReactNode;
+  /** Which side of the trigger the tooltip appears on. Defaults to "top". */
   side?: "top" | "bottom" | "left" | "right";
+  /** The content that reveals the tooltip on hover or keyboard focus. */
   children: ReactNode;
+  /** Additional CSS classes for the tooltip bubble. */
   className?: string;
 }
 
