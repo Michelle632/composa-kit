@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState, type DragEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from "react";
 import { useTr } from "../utils/i18n";
 import { cn } from "../utils/cn";
 import { Icon } from "../dashboard/icons";
+import { formatBytes, type FormatBytesOptions } from "./formatBytes";
+import { useLocale } from "./Locale";
 
 /* Upload: drop zone + file list with real per-file progress, cancel, retry, remove,
    image previews and accept / size / count checks. You supply the upload function. */
@@ -52,7 +54,7 @@ export interface UploadProps {
   className?: string;
 }
 
-export const formatBytes = (b: number) => (b < 1024 ? `${b} B` : b < 1048576 ? `${Math.round(b / 1024)} KB` : `${(b / 1048576).toFixed(1)} MB`);
+export { formatBytes, type FormatBytesOptions };
 
 /** Does a file match an accept string like "image/*,.pdf"? */
 export function matchesAccept(file: { name: string; type: string }, accept?: string): boolean {
@@ -67,6 +69,9 @@ const isImage = (f: { type: string }) => f.type.startsWith("image/");
 
 export function Upload({ onUpload, accept, multiple = true, maxSize, maxFiles, listType = "list", value, defaultValue = [], onChange, label, hint, disabled, onFiles, title, showList = true, className }: UploadProps) {
   const tr = useTr();
+  const { lang, digits } = useLocale();
+  const percent = useMemo(() => new Intl.NumberFormat(lang, { style: "percent", numberingSystem: digits }), [lang, digits]);
+  const bytes = (b: number) => formatBytes(b, { lang, digits });
   const [inner, setInner] = useState<UploadFile[]>(defaultValue);
   const files = value ?? inner;
   const latest = useRef(files);
@@ -107,7 +112,7 @@ export function Upload({ onUpload, accept, multiple = true, maxSize, maxFiles, l
       let url: string | undefined;
       if (isImage(file) && typeof URL.createObjectURL === "function") { url = URL.createObjectURL(file); urls.current.add(url); }
       added.push({ id: `up-${++seq}`, name: file.name, size: file.size, type: file.type, file, url, progress: 0,
-        status: big ? "error" : "uploading", error: big ? `${tr("Larger than")} ${formatBytes(maxSize!)}` : undefined });
+        status: big ? "error" : "uploading", error: big ? `${tr("Larger than")} ${bytes(maxSize!)}` : undefined });
     }
     setNotice(skipped.length ? skipped.join(". ") : added.length ? `${added.length} ${tr(added.length === 1 ? "file added" : "files added")}` : "");
     if (!added.length) return;
@@ -144,8 +149,8 @@ export function Upload({ onUpload, accept, multiple = true, maxSize, maxFiles, l
     </div>
   );
   const status = (f: UploadFile) => f.status === "error" ? <span className="text-red-600 dark:text-red-400">{f.error}</span>
-    : f.status === "uploading" ? <span>{f.progress}% · {formatBytes(f.size)}</span>
-    : <span className="inline-flex items-center gap-1"><Icon name="checkCircle" size={12} className="text-emerald-600 dark:text-emerald-400" />{formatBytes(f.size)}</span>;
+    : f.status === "uploading" ? <span>{percent.format(f.progress / 100)} · {bytes(f.size)}</span>
+    : <span className="inline-flex items-center gap-1"><Icon name="checkCircle" size={12} className="text-emerald-600 dark:text-emerald-400" />{bytes(f.size)}</span>;
 
   return (
     <div className={cn("w-full font-sans", className)}>
@@ -155,7 +160,7 @@ export function Upload({ onUpload, accept, multiple = true, maxSize, maxFiles, l
           drag ? "border-primary bg-primary/5" : "border-[var(--ui-border)] hover:border-primary/60 hover:bg-[var(--ui-surface-raised)]")}>
         <span aria-hidden className={cn("grid size-11 place-items-center rounded-full transition", drag ? "bg-primary text-white" : "bg-[var(--ui-surface-raised)] text-[var(--ui-text-secondary)]")}><Icon name="upload" size={20} /></span>
         <span className="text-sm font-semibold text-[var(--ui-heading)]">{full ? tr("File limit reached") : label ?? title ?? tr("Drop files here or click to browse")}</span>
-        {(hint || maxSize || maxFiles) && <span className="text-xs text-[var(--ui-text-secondary)]">{hint ?? [maxSize && `${tr("Up to")} ${formatBytes(maxSize)}`, maxFiles && `${maxFiles} ${tr("files max")}`].filter(Boolean).join(" · ")}</span>}
+        {(hint || maxSize || maxFiles) && <span className="text-xs text-[var(--ui-text-secondary)]">{hint ?? [maxSize && `${tr("Up to")} ${bytes(maxSize)}`, maxFiles && `${maxFiles} ${tr("files max")}`].filter(Boolean).join(" · ")}</span>}
       </button>
       <input ref={input} type="file" accept={accept} multiple={multiple} disabled={disabled} className="hidden" aria-hidden tabIndex={-1} onChange={(e) => { take(e.target.files); e.target.value = ""; }} />
       <p role="status" aria-live="polite" className="sr-only">{notice}</p>
