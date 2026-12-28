@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.1 (2026-12-28)
+
+Community fixes from GitHub contributors (#30, #31):
+
+- Upload: file sizes and upload progress use the digits and decimal separator of the active locale. `formatBytes(bytes, { lang, digits })` takes an optional locale; without one the output is the same as before. New type `FormatBytesOptions`.
+- TrendBadge: the percentage uses the digits of the active locale. New helper `formatTrend(value, { lang, digits })`.
+
 ## 0.10.0 (2026-12-28)
 
 - **Urdu, built in.** `<LocaleProvider lang="ur">` sets `dir="rtl"`, Urdu digits (۱۲۳, `arabext`) and the new `font="nastaliq"` (Noto Nastaliq Urdu; load it in your app), and every component shows its built-in text in Urdu. `formatLakh` says لاکھ / کروڑ in Urdu and लाख / करोड़ in Hindi. Set `digits="latn"` if you prefer 123.
