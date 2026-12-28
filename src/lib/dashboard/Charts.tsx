@@ -9,8 +9,11 @@ export const CHART_COLORS = ["var(--ui-primary)", "#0ea5e9", "#f59e0b", "#10b981
 
 export type Datum = Record<string, string | number>;
 export interface ChartSeries {
+  /** Column of `data` that holds this series */
   key: string;
+  /** Name in the legend and tooltip (default: the `key`) */
   label?: string;
+  /** CSS color (default: the next one from `CHART_COLORS`) */
   color?: string;
 }
 
@@ -261,17 +264,27 @@ function ChartFrame({ title, summary, live, status, height, onRetry, table, onKe
 /* ─────────────────────────── Line / Area ─────────────────────────── */
 
 export interface LineChartProps {
+  /** Rows, one per point on the x axis */
   data: Datum[];
+  /** Column with the x axis labels */
   xKey: string;
+  /** Lines to draw, one column of `data` each */
   series: ChartSeries[];
+  /** Height of the plot in px (default 260) */
   height?: number;
   /** Fill under each line with a fading gradient */
   area?: boolean;
+  /** Smooth the lines (default true); false draws straight segments */
   curved?: boolean;
+  /** Horizontal grid lines (default true) */
   grid?: boolean;
+  /** Mark every point, not only the active one (default false) */
   dots?: boolean;
+  /** Legend above the chart; clicking a series hides it (default true) */
   legend?: boolean;
+  /** Draw the lines on first render (default true) */
   animate?: boolean;
+  /** Turns a value into text for the axis, tooltip and data table (default: compact, e.g. "4.2K") */
   yFormat?: (v: number) => string;
   /** Accessible name; the summary sentence and hidden data table are generated for you */
   title?: string;
@@ -283,9 +296,11 @@ export interface LineChartProps {
   maxPoints?: number;
   /** loading / empty / error placeholders at the same height */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
   /** Show CSV and PNG download buttons */
   exportable?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -402,24 +417,39 @@ export function AreaChart(props: Omit<LineChartProps, "area">) {
 /* ─────────────────────────── Bar ─────────────────────────── */
 
 export interface BarChartProps {
+  /** Rows, one per category */
   data: Datum[];
+  /** Column with the category labels */
   xKey: string;
+  /** Bars to draw per category, one column of `data` each */
   series: ChartSeries[];
+  /** Height of the plot in px (default 260); a `horizontal` chart grows to fit its rows */
   height?: number;
+  /** Stack the series in one bar instead of placing them side by side (default false) */
   stacked?: boolean;
   /** Bars grow left-to-right with category labels on the left */
   horizontal?: boolean;
+  /** Grid lines along the value axis (default true) */
   grid?: boolean;
+  /** Legend above the chart, shown with two or more series; clicking a series hides it (default true) */
   legend?: boolean;
+  /** Grow the bars on first render (default true) */
   animate?: boolean;
+  /** Corner radius of the bars in px (default 4); not used when `stacked` */
   radius?: number;
+  /** Turns a value into text for the axis, tooltip and data table (default: compact, e.g. "4.2K") */
   yFormat?: (v: number) => string;
+  /** Accessible name; it is not drawn on the chart */
   title?: string;
   /** Target lines (vertical bars only) */
   refLines?: RefLine[];
+  /** "loading", "empty" or "error" show a placeholder at the same height (default: "ready", or "empty" without data) */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
+  /** Show CSV and PNG download buttons (default false) */
   exportable?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -525,23 +555,37 @@ export function BarChart({ data, xKey, series, height = 260, stacked = false, ho
 /* ─────────────────────────── Combo (bars + line, optional second axis) ─────────────────────────── */
 
 export interface ComboChartProps {
+  /** Rows, one per category */
   data: Datum[];
+  /** Column with the x axis labels */
   xKey: string;
   /** Drawn as bars on the left axis */
   bars: ChartSeries[];
   /** Drawn as lines; on a second (right) axis when `dualAxis` */
   lines: ChartSeries[];
+  /** Give the lines their own axis on the right (default false) */
   dualAxis?: boolean;
+  /** Height of the plot in px (default 280) */
   height?: number;
+  /** Legend above the chart; clicking a series hides it (default true) */
   legend?: boolean;
+  /** Animate the bars and lines on first render (default true) */
   animate?: boolean;
+  /** Turns a value of the left axis into text (default: compact, e.g. "4.2K") */
   yFormat?: (v: number) => string;
+  /** Turns a value of the `lines` into text for the right axis and tooltip (default: `yFormat`) */
   y2Format?: (v: number) => string;
+  /** Accessible name; it is not drawn on the chart */
   title?: string;
+  /** Target or threshold lines, measured on the left axis */
   refLines?: RefLine[];
+  /** "loading", "empty" or "error" show a placeholder at the same height (default: "ready", or "empty" without data) */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
+  /** Show CSV and PNG download buttons (default false) */
   exportable?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -628,20 +672,31 @@ export function ComboChart({ data, xKey, bars, lines, dualAxis = false, height =
 /* ─────────────────────────── Donut / Pie / Semi ─────────────────────────── */
 
 export interface DonutDatum {
+  /** Name of the slice; must be unique, it is used as the key */
   label: string;
+  /** Size of the slice */
   value: number;
+  /** CSS color (default: the next one from `CHART_COLORS`) */
   color?: string;
 }
 export interface DonutChartProps {
+  /** Slices, drawn clockwise in this order */
   data: DonutDatum[];
+  /** "donut" is a ring (default), "pie" is a full circle, "semi" is a half ring */
   variant?: "donut" | "pie" | "semi";
+  /** Diameter in px (default 200) */
   size?: number;
+  /** Width of the ring in px (default 22); not used by "pie" */
   thickness?: number;
   /** Caption shown in the middle (donut/semi) */
   label?: string;
+  /** Legend with the share of each slice (default true) */
   legend?: boolean;
+  /** Draw the slices on first render (default true) */
   animate?: boolean;
+  /** Turns the value in the middle into text (default `toLocaleString`) */
   valueFormat?: (v: number) => string;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -711,12 +766,17 @@ export function DonutChart({ data, variant = "donut", size = 200, thickness = 22
 /* ─────────────────────────── Sparkline ─────────────────────────── */
 
 export interface SparklineProps {
+  /** Values, oldest first */
   data: number[];
+  /** CSS color (default: the primary color) */
   color?: string;
+  /** Height in px (default 36); the width fills the container */
   height?: number;
+  /** Fill under the line (default true); not used by "bar" */
   area?: boolean;
   /** "line" or tiny "bar" columns */
   type?: "line" | "bar";
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -751,13 +811,19 @@ export function Sparkline({ data, color = "var(--ui-primary)", height = 36, area
 export interface ProgressRingProps {
   /** 0–100 */
   value: number;
+  /** Diameter in px (default 120) */
   size?: number;
+  /** Width of the ring in px (default 10) */
   thickness?: number;
+  /** CSS color of the filled part (default: the primary color) */
   color?: string;
   /** Half circle gauge instead of a full ring */
   semi?: boolean;
+  /** Small text under the percentage; a string is also the accessible name */
   label?: ReactNode;
+  /** Content for the middle, in place of the percentage and `label` */
   children?: ReactNode;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -791,11 +857,15 @@ export function ProgressRing({ value, size = 120, thickness = 10, color = "var(-
 export interface HeatmapProps {
   /** One value per day, oldest first; laid out as weeks (columns) × 7 days */
   data: number[];
+  /** CSS color of the highest level; lower levels are lighter mixes of it (default: the primary color) */
   color?: string;
+  /** Side of each cell in px (default 13) */
   cellSize?: number;
+  /** Show the "Less … More" scale (default true) */
   legend?: boolean;
   /** Text for a cell's tooltip */
   cellLabel?: (value: number, index: number) => string;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -824,13 +894,19 @@ export function Heatmap({ data, color = "var(--ui-primary)", cellSize = 13, lege
 /* ─────────────────────────── Funnel ─────────────────────────── */
 
 export interface FunnelStage {
+  /** Name of the stage; must be unique, it is used as the key */
   label: string;
+  /** Amount that reached the stage */
   value: number;
 }
 export interface FunnelChartProps {
+  /** Stages, first to last; the first one is the 100% bar */
   stages: FunnelStage[];
+  /** CSS color of the first bar; later bars get greyer (default: the primary color) */
   color?: string;
+  /** Turns the value inside a bar into text (default `toLocaleString`) */
   valueFormat?: (v: number) => string;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -862,8 +938,11 @@ export function FunnelChart({ stages, color = "var(--ui-primary)", valueFormat =
 /* ─────────────────────────── Scatter ─────────────────────────── */
 
 export interface ScatterChartProps {
+  /** Rows, one per point */
   data: Datum[];
+  /** Column with the x value (a number) */
   xKey: string;
+  /** Column with the y value (a number) */
   yKey: string;
   /** Bubble size from this column (bubble chart) */
   sizeKey?: string;
@@ -871,20 +950,33 @@ export interface ScatterChartProps {
   groupKey?: string;
   /** Name shown in the tooltip and readout, e.g. "name" */
   labelKey?: string;
+  /** Name of the x axis, also used in the tooltip (default: `xKey`, tooltip only) */
   xLabel?: string;
+  /** Name of the y axis, also used in the tooltip (default: `yKey`, tooltip only) */
   yLabel?: string;
+  /** Height of the plot in px (default 300) */
   height?: number;
+  /** Turns an x value into text (default: compact, e.g. "4.2K") */
   xFormat?: (v: number) => string;
+  /** Turns a y value into text (default: compact, e.g. "4.2K") */
   yFormat?: (v: number) => string;
   /** Least-squares trend line; the summary reports the correlation */
   trendline?: boolean;
+  /** Legend of the groups, shown with `groupKey`; clicking a group hides it (default true) */
   legend?: boolean;
+  /** Fade the points in on first render (default true) */
   animate?: boolean;
+  /** Accessible name; it is not drawn on the chart */
   title?: string;
+  /** Horizontal target or threshold lines; their `label` is not drawn on this chart */
   refLines?: RefLine[];
+  /** "loading", "empty" or "error" show a placeholder at the same height (default: "ready", or "empty" without data) */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
+  /** Show CSV and PNG download buttons (default false) */
   exportable?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -976,19 +1068,31 @@ export function ScatterChart({ data, xKey, yKey, sizeKey, groupKey, labelKey, xL
 export interface RadarChartProps {
   /** One row per axis, e.g. [{ skill: "Speed", us: 8, them: 6 }] */
   data: Datum[];
+  /** Column with the name of each axis */
   axisKey: string;
+  /** Shapes to draw, one column of `data` each */
   series: ChartSeries[];
   /** Outer ring value; defaults to the largest value */
   max?: number;
+  /** Largest size in px (default 320); it shrinks to fit a narrower container */
   size?: number;
+  /** Number of rings (default 4) */
   levels?: number;
+  /** Turns a value into text for the tooltip and data table (default: compact, e.g. "4.2K") */
   valueFormat?: (v: number) => string;
+  /** Fill the shapes with a light tint (default true) */
   fill?: boolean;
+  /** Legend above the chart, shown with two or more series; clicking a series hides it (default true) */
   legend?: boolean;
+  /** Animate the shapes on first render (default true) */
   animate?: boolean;
+  /** Accessible name; it is not drawn on the chart */
   title?: string;
+  /** "loading", "empty" or "error" show a placeholder at the same height (default: "ready", or "empty" without data) */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -1075,16 +1179,25 @@ export function squarify(values: number[], x0: number, y0: number, w0: number, h
 }
 
 export interface TreemapProps {
+  /** Rows, one per tile, in any order; the largest tiles come first */
   data: Datum[];
+  /** Column with the name of the tile (default "label") */
   labelKey?: string;
+  /** Column with the size of the tile (default "value"); zero and negative values are not drawn */
   valueKey?: string;
   /** Per-tile colour column; otherwise the chart palette */
   colorKey?: string;
+  /** Height in px (default 300) */
   height?: number;
+  /** Turns a value into text (default: compact, e.g. "4.2K") */
   valueFormat?: (v: number) => string;
+  /** Accessible name; it is not drawn on the chart */
   title?: string;
+  /** "loading", "empty" or "error" show a placeholder at the same height (default: "ready", or "empty" without data) */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -1128,23 +1241,39 @@ export function Treemap({ data, labelKey = "label", valueKey = "value", colorKey
 export interface CandlestickChartProps {
   /** Rows with open, high, low and close (and optional volume) */
   data: Datum[];
+  /** Column with the x axis labels (default "date") */
   xKey?: string;
+  /** Column with the opening price (default "open") */
   openKey?: string;
+  /** Column with the highest price (default "high") */
   highKey?: string;
+  /** Column with the lowest price (default "low") */
   lowKey?: string;
+  /** Column with the closing price (default "close") */
   closeKey?: string;
   /** Volume bars along the bottom */
   volumeKey?: string;
+  /** Height of the plot in px, volume bars included (default 300) */
   height?: number;
+  /** Turns a price into text for the axis, tooltip and data table (default: compact, e.g. "4.2K") */
   yFormat?: (v: number) => string;
+  /** CSS color of candles that close at or above the open, drawn hollow (default "#10b981") */
   upColor?: string;
+  /** CSS color of candles that close below the open, drawn solid (default "#ef4444") */
   downColor?: string;
+  /** Horizontal price lines, e.g. a target */
   refLines?: RefLine[];
+  /** Fade the candles in on first render (default true) */
   animate?: boolean;
+  /** Accessible name; it is not drawn on the chart */
   title?: string;
+  /** "loading", "empty" or "error" show a placeholder at the same height (default: "ready", or "empty" without data) */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
+  /** Show CSV and PNG download buttons (default false) */
   exportable?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -1231,20 +1360,29 @@ export function CandlestickChart({ data, xKey = "date", openKey = "open", highKe
 
 export interface GaugeBand { to: number; color: string; label?: string }
 export interface GaugeProps {
+  /** Current value; the arc and needle stop at `min` and `max` */
   value: number;
+  /** Value at the left end (default 0) */
   min?: number;
+  /** Value at the right end (default 100) */
   max?: number;
   /** Coloured ranges in order, e.g. [{ to: 50, color: "#ef4444", label: "Poor" }, …]. The value arc takes its band's colour */
   bands?: GaugeBand[];
   /** Goal marker across the arc */
   target?: number;
+  /** Width in px (default 220) */
   size?: number;
+  /** Width of the arc in px (default 16) */
   thickness?: number;
   /** What is measured, e.g. "CPU load"; also the accessible name */
   label?: string;
+  /** Turns the value, `min`, `max` and `target` into text (default `toLocaleString`) */
   valueFormat?: (v: number) => string;
+  /** Show the needle (default true) */
   needle?: boolean;
+  /** Move the needle smoothly when the value changes (default true) */
   animate?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -1288,14 +1426,23 @@ export function Gauge({ value, min = 0, max = 100, bands, target, size = 220, th
 export interface SankeyNode { id: string; label?: string; color?: string }
 export interface SankeyLink { source: string; target: string; value: number }
 export interface SankeyChartProps {
+  /** Stages; each one is placed in a column by its longest path from a source */
   nodes: SankeyNode[];
+  /** Flows between two node ids; links to unknown ids, to the same node or without a positive value are left out */
   links: SankeyLink[];
+  /** Height of the plot in px (default 320) */
   height?: number;
+  /** Width of the node bars in px (default 12) */
   nodeWidth?: number;
+  /** Turns an amount into text (default: compact, e.g. "4.2K") */
   valueFormat?: (v: number) => string;
+  /** Accessible name; it is not drawn on the chart */
   title?: string;
+  /** "loading", "empty" or "error" show a placeholder at the same height (default: "ready", or "empty" without flows) */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -1377,13 +1524,17 @@ export function SankeyChart({ nodes, links, height = 320, nodeWidth = 12, valueF
 /* ─────────────────────────── Gantt ─────────────────────────── */
 
 export interface GanttTask {
+  /** Unique id, used by `dependsOn` */
   id: string;
+  /** Name of the task */
   label: string;
   /** "2026-06-01" or a Date; the end day is included */
   start: string | Date;
+  /** Last day of the task */
   end: string | Date;
   /** 0 to 1 */
   progress?: number;
+  /** CSS color (default: the color of its `group`) */
   color?: string;
   /** Ids of tasks that must finish first (drawn as arrows) */
   dependsOn?: string[];
@@ -1393,15 +1544,23 @@ export interface GanttTask {
   group?: string;
 }
 export interface GanttChartProps {
+  /** Tasks, one per row in this order */
   tasks: GanttTask[];
+  /** Height of each row in px (default 36) */
   rowHeight?: number;
+  /** Width of the task name column in px (default 150) */
   labelWidth?: number;
   /** Day for the "Today" line and overdue check; false hides it */
   today?: string | Date | false;
+  /** Locale of the dates (default: the one of the browser) */
   locale?: string;
+  /** Accessible name; it is not drawn on the chart */
   title?: string;
+  /** "loading", "empty" or "error" show a placeholder at the same height (default: "ready", or "empty" without tasks) */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
+  /** Extra classes for the root element */
   className?: string;
 }
 

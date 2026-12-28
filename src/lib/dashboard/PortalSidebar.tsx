@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
+import { useTr } from "../utils/i18n";
 import { Icon, renderIcon, type IconName } from "./icons";
 import type { NavItem } from "./Navigation";
 
@@ -102,6 +103,7 @@ export function PortalSidebar({
   logo, logoMark, title = "Composa", subtitle, headerExtra, user, onUserClick, onLogout, footer,
   drawer = false, open = false, onOpenChange, storageKey, className,
 }: PortalSidebarProps) {
+  const tr = useTr();
   const clamp = useCallback((w: number) => Math.round(Math.min(maxWidth, Math.max(minWidth, w))), [minWidth, maxWidth]);
   const sectionKeys = useMemo(() => groups.map(keyOf).filter((_, i) => groups[i].label), [groups]);
   const here = locate(groups, activeId);
@@ -313,7 +315,7 @@ export function PortalSidebar({
         </button>
       )}
       <div className={cn("flex gap-1", rail ? "flex-col" : "ms-auto", fade)}>
-        {onLogout && <button type="button" aria-label="Logout" title="Logout" onClick={onLogout} className={footerBtn}><Icon name="logout" size={18} /></button>}
+        {onLogout && <button type="button" aria-label={tr("Logout")} title={tr("Logout")} onClick={onLogout} className={footerBtn}><Icon name="logout" size={18} /></button>}
         {!drawer && <button type="button" aria-label={rail ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!rail} title={rail ? "Expand sidebar" : "Collapse sidebar"} onClick={() => setCollapsed(!isCollapsed)} className={footerBtn}><Icon name="panelLeft" size={18} className={cn(rail && "-scale-x-100")} /></button>}
       </div>
     </div>
@@ -337,7 +339,7 @@ export function PortalSidebar({
               ))}
           </div>
           {!rail && !drawer && headerExtra && <div className={cn("shrink-0", fade)}>{headerExtra}</div>}
-          {drawer && <button type="button" aria-label="Close menu" onClick={() => onOpenChange?.(false)} className={footerBtn}><Icon name="x" size={20} /></button>}
+          {drawer && <button type="button" aria-label={tr("Close menu")} onClick={() => onOpenChange?.(false)} className={footerBtn}><Icon name="x" size={20} /></button>}
         </div>
 
         {/* Search */}

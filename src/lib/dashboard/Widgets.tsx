@@ -9,13 +9,19 @@ import { Skeleton } from "./Loaders";
 /* ─────────────────────────── Animated number ─────────────────────────── */
 
 export interface AnimatedNumberProps {
+  /** Number to count to */
   value: number;
   /** ms */
   duration?: number;
+  /** `Intl.NumberFormat` options; without `maximumFractionDigits`, integers show no decimals and other numbers at most one */
   format?: Intl.NumberFormatOptions;
+  /** Locale used to format the number (default "en") */
   locale?: string;
+  /** Text right before the number, e.g. "$" */
   prefix?: string;
+  /** Text right after the number, e.g. "%" */
   suffix?: string;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -54,7 +60,9 @@ export interface TrendBadgeProps {
   value: number;
   /** Set when a drop is good (costs, churn, response time) */
   invert?: boolean;
+  /** "soft" is a tinted pill (default), "plain" is colored text only */
   variant?: "soft" | "plain";
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -77,27 +85,39 @@ export function TrendBadge({ value, invert = false, variant = "soft", className 
 
 export type StatCardVariant = "default" | "filled" | "gradient" | "outline" | "compact";
 export interface StatCardProps {
+  /** Name of the metric, above the value */
   label: string;
+  /** Main figure; a string is shown as it is, without the count-up */
   value: number | string;
+  /** Text right before the value, e.g. "$" */
   prefix?: string;
+  /** Text right after the value, e.g. "%" */
   suffix?: string;
   /** Percent change vs the comparison period */
   delta?: number;
   /** e.g. "vs last month" — say what the delta compares against */
   deltaLabel?: string;
+  /** Set when a drop is good (costs, churn): colors the delta the other way round, except in the "filled" and "gradient" variants */
   invertDelta?: boolean;
+  /** Icon name or node in the top corner */
   icon?: IconName | ReactNode;
   /** Small trend line at the bottom */
   trend?: number[];
+  /** Draw the trend as a line (default) or as bars */
   trendType?: "line" | "bar";
   /** Goal progress 0–100, shown as a thin bar */
   progress?: number;
+  /** Card style (default "default") */
   variant?: StatCardVariant;
   /** Accent color for icon, sparkline and the filled/gradient variants */
   accent?: string;
+  /** Count up to a numeric value (default true) */
   animate?: boolean;
+  /** Show a skeleton in place of the value and the delta */
   loading?: boolean;
+  /** Content under a divider at the bottom of the card */
   footer?: ReactNode;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -154,17 +174,25 @@ export function StatCard({ label, value, prefix = "", suffix = "", delta, deltaL
 /* ─────────────────────────── Widget (card with header) ─────────────────────────── */
 
 export interface WidgetProps {
+  /** Heading of the card */
   title?: ReactNode;
+  /** Small text under the title; the header only appears with `title` or `extra` */
   subtitle?: ReactNode;
+  /** Icon name or node before the title */
   icon?: IconName | ReactNode;
   /** Right side of the header: filters, segmented control, menu */
   extra?: ReactNode;
+  /** Content under a divider at the bottom of the card */
   footer?: ReactNode;
   /** Removes body padding (tables, maps, charts edge to edge) */
   flush?: boolean;
+  /** Show an indeterminate progress bar along the top edge; the content stays visible */
   loading?: boolean;
+  /** Body of the card */
   children?: ReactNode;
+  /** Extra classes for the root element */
   className?: string;
+  /** Extra classes for the body */
   bodyClassName?: string;
 }
 
@@ -194,11 +222,15 @@ export function Widget({ title, subtitle, icon, extra, footer, flush = false, lo
 /* ─────────────────────────── Section header ─────────────────────────── */
 
 export interface SectionHeaderProps {
+  /** Heading, rendered as an `h2` */
   title: ReactNode;
+  /** Small text under the title */
   description?: ReactNode;
+  /** Buttons or links on the right */
   actions?: ReactNode;
   /** "accent" draws a short colored bar under the title */
   variant?: "plain" | "accent" | "divider";
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -233,12 +265,17 @@ export function PageHeader({ title, description, breadcrumbs, actions, className
 
 export type StatusTone = "success" | "info" | "warning" | "danger" | "neutral" | "primary";
 export interface StatusTagProps {
+  /** Color of the tag (default "neutral") */
   tone?: StatusTone;
+  /** Text of the tag */
   children: ReactNode;
+  /** Show the status dot (default true) */
   dot?: boolean;
   /** Pulsing dot for live states ("Online", "Processing") */
   pulse?: boolean;
+  /** "soft" is tinted (default), "outline" has a border, "solid" is filled */
   variant?: "soft" | "outline" | "solid";
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -270,17 +307,27 @@ export function StatusTag({ tone = "neutral", children, dot = true, pulse = fals
 /* ─────────────────────────── Quick actions ─────────────────────────── */
 
 export interface QuickAction {
+  /** Name of the action; must be unique in the list, it is used as the key */
   label: string;
+  /** Icon name or node */
   icon: IconName | ReactNode;
+  /** Small text under the label */
   description?: string;
+  /** CSS color of the icon, and of the border in the "outline" variant (default: the primary color) */
   color?: string;
+  /** Renders the action as a link instead of a button */
   href?: string;
+  /** Called when the action is clicked */
   onClick?: () => void;
 }
 export interface QuickActionsProps {
+  /** Actions to show, in order */
   actions: QuickAction[];
+  /** "tiles" are cards (default), "outline" are cards with a colored border, "list" is one row per action */
   variant?: "tiles" | "list" | "outline";
+  /** Columns on wide screens, fewer on small ones (default 3); ignored by the "list" variant */
   columns?: 2 | 3 | 4 | 6;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -318,19 +365,29 @@ export function QuickActions({ actions, variant = "tiles", columns = 3, classNam
 /* ─────────────────────────── Activity feed / timeline ─────────────────────────── */
 
 export interface ActivityItem {
+  /** Unique id, used as the key */
   id: string | number;
+  /** Main text of the entry */
   title: ReactNode;
+  /** Small text under the title */
   description?: ReactNode;
+  /** Time label, shown as it is (e.g. "2h ago") */
   time: string;
+  /** Icon name or node (default "clock"); not shown when there is an `avatar` */
   icon?: IconName | ReactNode;
   /** Avatar initials or image URL instead of an icon */
   avatar?: string;
+  /** Color of the icon (default "neutral") */
   tone?: StatusTone;
+  /** Highlight the entry with a dot; only in the "notifications" variant */
   unread?: boolean;
 }
 export interface ActivityFeedProps {
+  /** Entries, in the order they are shown */
   items: ActivityItem[];
+  /** "timeline" joins the entries with a line (default), "list" separates them with dividers, "notifications" also marks the unread ones */
   variant?: "timeline" | "list" | "notifications";
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -372,12 +429,17 @@ export function ActivityFeed({ items, variant = "timeline", className }: Activit
 /* ─────────────────────────── Progress list / leaderboard ─────────────────────────── */
 
 export interface ProgressListItem {
+  /** Name of the row; must be unique in the list, it is used as the key */
   label: string;
+  /** Value shown on the right and drawn as the bar */
   value: number;
   /** Target or max; defaults to the largest value */
   max?: number;
+  /** Small text after the label */
   sublabel?: string;
+  /** Initials or other short text in a circle before the label */
   avatar?: string;
+  /** CSS color of the bar (default: the primary color) */
   color?: string;
 }
 export function ProgressList({ items, ranked = false, valueFormat = (v: number) => v.toLocaleString(), className }: { items: ProgressListItem[]; ranked?: boolean; valueFormat?: (v: number) => string; className?: string }) {
@@ -409,13 +471,19 @@ export function ProgressList({ items, ranked = false, valueFormat = (v: number) 
 /* ─────────────────────────── Empty state / result ─────────────────────────── */
 
 export interface EmptyStateProps {
+  /** Icon name or node (default "inbox") */
   icon?: IconName | ReactNode;
+  /** Heading, e.g. "No orders yet" */
   title: ReactNode;
+  /** Small text under the title */
   description?: ReactNode;
+  /** Buttons or links under the text */
   action?: ReactNode;
+  /** Vertical padding (default "md"); "sm" also makes the icon smaller */
   size?: "sm" | "md" | "lg";
   /** Dashed bordered box around it */
   bordered?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -435,10 +503,15 @@ export function EmptyState({ icon = "inbox", title, description, action, size = 
 }
 
 export interface ResultProps {
+  /** Sets the icon and its color; "404" and "403" show the number instead */
   status: "success" | "error" | "warning" | "info" | "404" | "403";
+  /** Heading of the screen */
   title: ReactNode;
+  /** Text under the title */
   description?: ReactNode;
+  /** Buttons or links under the text */
   action?: ReactNode;
+  /** Extra classes for the root element */
   className?: string;
 }
 const RESULT: Record<ResultProps["status"], { icon: IconName; cls: string; big?: string }> = {
@@ -470,7 +543,9 @@ export function Result({ status, title, description, action, className }: Result
 /* ─────────────────────────── Descriptions (key/value) ─────────────────────────── */
 
 export interface DescriptionItem {
+  /** Name of the field */
   label: ReactNode;
+  /** Value of the field */
   value: ReactNode;
   /** Take the full row */
   span?: boolean;
@@ -495,17 +570,25 @@ export function Descriptions({ items, columns = 2, bordered = false, title, clas
 /* ─────────────────────────── Accordion ─────────────────────────── */
 
 export interface AccordionItem {
+  /** Unique id of the panel, used by `defaultOpen` */
   value: string;
+  /** Text of the header button */
   title: ReactNode;
+  /** Content of the panel */
   content: ReactNode;
+  /** Icon name, shown before the title */
   icon?: IconName;
 }
 export interface AccordionProps {
+  /** Panels, in order */
   items: AccordionItem[];
   /** Allow several panels open at once */
   multiple?: boolean;
+  /** `value`s of the panels open at first (default none) */
   defaultOpen?: string[];
+  /** "bordered" is one box (default), "separated" is one box per panel, "ghost" has dividers only */
   variant?: "bordered" | "separated" | "ghost";
+  /** Extra classes for the root element */
   className?: string;
 }
 

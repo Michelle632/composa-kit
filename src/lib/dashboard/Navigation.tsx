@@ -8,37 +8,52 @@ import { DropdownMenu, type MenuItem } from "./Overlays";
 /* ─────────────────────────── Sidebar ─────────────────────────── */
 
 export interface NavItem {
+  /** Unique id, matched against `activeId` */
   id: string;
+  /** Text of the item; also its tooltip while the sidebar is collapsed */
   label: string;
+  /** Icon name or node; shown on top-level items only */
   icon?: IconName | ReactNode;
+  /** Count or short text on the right; becomes a small dot while collapsed */
   badge?: string | number;
+  /** Renders the item as a link; ignored when it has `children` */
   href?: string;
+  /** Nested items, opened and closed by clicking this one */
   children?: NavItem[];
 }
 export interface NavGroup {
+  /** Heading above the group; a thin line replaces it while collapsed */
   label?: string;
+  /** Items of the group, in order */
   items: NavItem[];
 }
 
 export type SidebarVariant = "light" | "dark" | "navy" | "brand" | "floating" | "glass";
 
 export interface SidebarProps {
+  /** Navigation items, split into groups */
   groups: NavGroup[];
+  /** `id` of the current item; its parent starts expanded */
   activeId?: string;
+  /** Called with the clicked item; an item with `children` expands instead, unless the sidebar is collapsed */
   onSelect?: (item: NavItem) => void;
+  /** Color scheme (default "light") */
   variant?: SidebarVariant;
   /** Icon-only rail; labels show as tooltips */
   collapsed?: boolean;
+  /** Called with the new state when the collapse button is clicked; update `collapsed` with it */
   onCollapsedChange?: (collapsed: boolean) => void;
   /** Show the collapse toggle button */
   collapsible?: boolean;
   /** Logo mark (letters or a node) and product name */
   logo?: ReactNode;
+  /** Product name next to the logo (default "Workspace"); its first two letters are the logo when `logo` is not set */
   title?: string;
   /** Bottom area: user card, upgrade banner… */
   footer?: ReactNode;
   /** Active item style */
   indicator?: "fill" | "bar" | "pill";
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -156,18 +171,29 @@ export function UserCard({ name, email, avatar, collapsed = false, menu, classNa
 /* ─────────────────────────── Topbar ─────────────────────────── */
 
 export interface TopbarProps {
+  /** Page title, rendered as the `h1` */
   title?: ReactNode;
+  /** Breadcrumb trail above the title */
   breadcrumbs?: ReactNode;
   /** Shows the hamburger (for opening the sidebar drawer on small screens) */
   onMenuClick?: () => void;
+  /** Search field in the center; hidden below the `md` breakpoint */
   search?: ReactNode;
+  /** Unread count on the bell, capped at "99+"; leave it out to hide the bell */
   notifications?: number;
+  /** Called when the bell is clicked */
   onNotificationsClick?: () => void;
+  /** Signed-in user; the initials are shown when there is no `avatar` URL */
   user?: { name: string; role?: string; avatar?: string };
+  /** Menu opened by clicking the user */
   userMenu?: MenuItem[];
+  /** Extra controls before the bell and the user */
   actions?: ReactNode;
+  /** "default" is solid with a bottom border, "blur" is translucent, "transparent" has no background or border */
   variant?: "default" | "transparent" | "blur";
+  /** Stay at the top while the page scrolls (default true) */
   sticky?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -242,15 +268,21 @@ export function Breadcrumbs({ items, separator = "chevron", className }: { items
 /* ─────────────────────────── Stepper / wizard ─────────────────────────── */
 
 export interface Step {
+  /** Name of the step */
   title: string;
+  /** Short text under the title; only in the "horizontal" (from the `sm` breakpoint) and "vertical" variants */
   description?: string;
 }
 export interface StepperProps {
+  /** Steps, in order */
   steps: Step[];
+  /** Zero-based index of the current step; the ones before it are shown as done */
   current: number;
+  /** Called with the index of the clicked step; without it the "horizontal" and "vertical" steps are disabled */
   onChange?: (index: number) => void;
   /** "compact" is a phone-friendly segmented bar with "Step 2 of 4" */
   variant?: "horizontal" | "vertical" | "compact" | "dots";
+  /** Extra classes for the root element */
   className?: string;
 }
 

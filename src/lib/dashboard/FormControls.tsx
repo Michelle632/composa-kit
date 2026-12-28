@@ -18,18 +18,27 @@ function Field({ id, label, hint, error, children, className }: { id: string; la
 /* ─────────────────────────── Checkbox ─────────────────────────── */
 
 export interface CheckboxProps {
+  /** Text next to the box; clicking it toggles the box */
   label?: ReactNode;
+  /** Small text under the label */
   description?: ReactNode;
+  /** Controlled state; leave it out and use `defaultChecked` for an uncontrolled checkbox */
   checked?: boolean;
+  /** Initial state when `checked` is not set (default false) */
   defaultChecked?: boolean;
+  /** Show a dash instead of the check mark, for a partly selected group (visual only) */
   indeterminate?: boolean;
+  /** Called with the new state */
   onChange?: (checked: boolean) => void;
+  /** Block changes and dim the checkbox */
   disabled?: boolean;
+  /** id of the input element */
   id?: string;
   /** Marks the box as invalid (red border, aria-invalid) */
   invalid?: boolean;
   /** id of the text that describes an error: set as aria-describedby */
   describedBy?: string;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -57,21 +66,33 @@ export function Checkbox({ label, description, checked, defaultChecked = false, 
 /* ─────────────────────────── Radio group ─────────────────────────── */
 
 export interface RadioOption {
+  /** Value passed to `onChange` when the option is picked */
   value: string;
+  /** Text of the option */
   label: ReactNode;
+  /** Small text under the label; not shown in the "buttons" variant */
   description?: ReactNode;
+  /** Icon name or node; only in the "cards" variant */
   icon?: IconName | ReactNode;
+  /** The option cannot be picked */
   disabled?: boolean;
 }
 export interface RadioGroupProps {
+  /** Options, in order */
   options: RadioOption[];
+  /** Controlled value; leave it out and use `defaultValue` for an uncontrolled group */
   value?: string;
+  /** Value selected at first when `value` is not set (default: none) */
   defaultValue?: string;
+  /** Called with the value of the picked option */
   onChange?: (value: string) => void;
   /** "cards" renders selectable tiles (plans, shipping options) */
   variant?: "default" | "cards" | "buttons";
+  /** Direction of the "default" variant (default "vertical"); ignored by the others */
   orientation?: "vertical" | "horizontal";
+  /** Title of the group, rendered as its `legend` */
   label?: ReactNode;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -127,13 +148,17 @@ export function RadioGroup({ options, value, defaultValue, onChange, variant = "
 /* ─────────────────────────── Textarea ─────────────────────────── */
 
 export interface TextareaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "onChange"> {
+  /** Label above the field */
   label?: ReactNode;
+  /** Help text under the field; replaced by `error` when there is one */
   hint?: ReactNode;
+  /** Error text under the field; also turns the border red and sets aria-invalid */
   error?: ReactNode;
   /** Shows "12 / 200" and stops input at the limit */
   maxLength?: number;
   /** Grow with the content */
   autoResize?: boolean;
+  /** Called with the new text, then the change event */
   onChange?: (value: string, e: ChangeEvent<HTMLTextAreaElement>) => void;
 }
 
@@ -168,17 +193,29 @@ export function Textarea({ label, hint, error, maxLength, autoResize = false, on
 /* ─────────────────────────── Number input ─────────────────────────── */
 
 export interface NumberInputProps {
+  /** Label above the field */
   label?: ReactNode;
+  /** Controlled value; leave it out and use `defaultValue` for an uncontrolled field */
   value?: number;
+  /** Initial value when `value` is not set (default 0) */
   defaultValue?: number;
+  /** Called with the new value, already limited to `min` and `max` */
   onChange?: (value: number) => void;
+  /** Lowest value allowed (default: no limit) */
   min?: number;
+  /** Highest value allowed (default: no limit) */
   max?: number;
+  /** Amount added or removed by the buttons (default 1) */
   step?: number;
+  /** Text before the number, e.g. "$" */
   prefix?: string;
+  /** Text after the number, e.g. "kg" */
   suffix?: string;
+  /** Help text under the field */
   hint?: ReactNode;
+  /** Block changes and dim the field */
   disabled?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -208,18 +245,29 @@ export function NumberInput({ label, value, defaultValue = 0, onChange, min = -I
 /* ─────────────────────────── Slider ─────────────────────────── */
 
 export interface SliderProps {
+  /** Label above the track */
   label?: ReactNode;
+  /** Controlled value; leave it out and use `defaultValue` for an uncontrolled slider */
   value?: number;
+  /** Initial value when `value` is not set (default 50) */
   defaultValue?: number;
+  /** Called with the new value while the thumb moves */
   onChange?: (value: number) => void;
+  /** Lowest value (default 0) */
   min?: number;
+  /** Highest value (default 100) */
   max?: number;
+  /** Distance between two values (default 1) */
   step?: number;
   /** Tick labels under the track */
   marks?: number[];
+  /** Show the current value above the track (default true) */
   showValue?: boolean;
+  /** Turns a number into the text of the current value and of the `marks` (default `String`) */
   format?: (v: number) => string;
+  /** Block changes and dim the slider */
   disabled?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -259,13 +307,21 @@ export function Slider({ label, value, defaultValue = 50, onChange, min = 0, max
 /* ─────────────────────────── Rating ─────────────────────────── */
 
 export interface RatingProps {
+  /** Controlled value; fractions fill a star partly, e.g. 4.5 */
   value?: number;
+  /** Initial value when `value` is not set (default 0) */
   defaultValue?: number;
+  /** Called with the number of the clicked star, starting at 1 */
   onChange?: (value: number) => void;
+  /** Number of stars (default 5) */
   count?: number;
+  /** Size of each star in px (default 22) */
   size?: number;
+  /** Only display the value (default false) */
   readOnly?: boolean;
+  /** CSS color of the filled stars (default "#f59e0b") */
   color?: string;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -294,15 +350,21 @@ export function Rating({ value, defaultValue = 0, onChange, count = 5, size = 22
 /* ─────────────────────────── File dropzone ─────────────────────────── */
 
 export interface FileDropzoneProps {
+  /** Called with the files just added, without the ones larger than `maxSize` */
   onFiles?: (files: File[]) => void;
+  /** File types offered by the file picker, e.g. ".png,.jpg,.pdf"; dropped files are not checked */
   accept?: string;
+  /** Allow several files (default true); when false a new file replaces the last one */
   multiple?: boolean;
   /** Bytes */
   maxSize?: number;
+  /** Main text of the drop area (default "Drop files here or click to upload") */
   title?: ReactNode;
+  /** Small text under the title (default "PNG, JPG or PDF up to 10 MB"); change it to match `accept` and `maxSize` */
   hint?: ReactNode;
   /** Show the chosen files with a fake upload progress (for demos) — pass false to manage your own list */
   showList?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -351,13 +413,21 @@ export function FileDropzone({ onFiles, accept, multiple = true, maxSize, title 
 /* ─────────────────────────── Tag input ─────────────────────────── */
 
 export interface TagInputProps {
+  /** Label above the field */
   label?: ReactNode;
+  /** Controlled list of tags; leave it out and use `defaultValue` for an uncontrolled field */
   value?: string[];
+  /** Initial tags when `value` is not set (default none) */
   defaultValue?: string[];
+  /** Called with the full list when a tag is added or removed */
   onChange?: (tags: string[]) => void;
+  /** Placeholder while there are no tags (default "Add a tag…") */
   placeholder?: string;
+  /** Highest number of tags; also shows a "2/5" count before the hint */
   max?: number;
+  /** Help text under the field (default "Press Enter to add") */
   hint?: ReactNode;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -393,6 +463,7 @@ export function TagInput({ label, value, defaultValue = [], onChange, placeholde
 /* ─────────────────────────── PIN / OTP ─────────────────────────── */
 
 export interface PinInputProps {
+  /** Number of boxes (default 6) */
   length?: number;
   /** Called on every change with the current code (may be partial). */
   onChange?: (code: string) => void;
@@ -404,11 +475,13 @@ export interface PinInputProps {
   mask?: boolean;
   /** Error state. Pass a string to show (and announce) a message under the boxes. */
   error?: boolean | string;
+  /** Block typing in every box */
   disabled?: boolean;
   /** Accessible name of the group, e.g. "Verification code". */
   label?: string;
   /** Focus the first box on mount. */
   autoFocus?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
