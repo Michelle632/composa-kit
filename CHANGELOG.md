@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.1 (2026-12-28)
+
+Community fixes from GitHub contributors (#6, #7, #8, #9):
+
+- Stepper step numbers use the digits of the active locale (`useLocale`).
+- Progress percentages are formatted with the active locale and digits.
+- PortalSidebar: the mobile drawer and the resize handle mirror correctly in RTL.
+- Toast: the dismiss button sits at the inline end in both RTL and LTR.
+
 ## 0.9.0 (2026-12-22)
 
 - **A new look for Composa.** Composa has a new logo, new colours and a new typeface. The mark is a C built like a page layout, and the last block completes the screen. Nothing changes in your project: the package is still `composa-kit`, and the default component theme is the same. (The small `BuiltWith` credit now shows the new mark.) Logo files, colours and rules: [/docs/brand](https://composa.site/docs/brand).
