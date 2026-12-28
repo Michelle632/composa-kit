@@ -894,8 +894,11 @@ export function FunnelChart({ stages, color = "var(--ui-primary)", valueFormat =
 /* ─────────────────────────── Scatter ─────────────────────────── */
 
 export interface ScatterChartProps {
+  /** Rows, one per point */
   data: Datum[];
+  /** Column with the x value (a number) */
   xKey: string;
+  /** Column with the y value (a number) */
   yKey: string;
   /** Bubble size from this column (bubble chart) */
   sizeKey?: string;
@@ -903,20 +906,33 @@ export interface ScatterChartProps {
   groupKey?: string;
   /** Name shown in the tooltip and readout, e.g. "name" */
   labelKey?: string;
+  /** Name of the x axis, also used in the tooltip (default: `xKey`, tooltip only) */
   xLabel?: string;
+  /** Name of the y axis, also used in the tooltip (default: `yKey`, tooltip only) */
   yLabel?: string;
+  /** Height of the plot in px (default 300) */
   height?: number;
+  /** Turns an x value into text (default: compact, e.g. "4.2K") */
   xFormat?: (v: number) => string;
+  /** Turns a y value into text (default: compact, e.g. "4.2K") */
   yFormat?: (v: number) => string;
   /** Least-squares trend line; the summary reports the correlation */
   trendline?: boolean;
+  /** Legend of the groups, shown with `groupKey`; clicking a group hides it (default true) */
   legend?: boolean;
+  /** Fade the points in on first render (default true) */
   animate?: boolean;
+  /** Accessible name; it is not drawn on the chart */
   title?: string;
+  /** Horizontal target or threshold lines; their `label` is not drawn on this chart */
   refLines?: RefLine[];
+  /** "loading", "empty" or "error" show a placeholder at the same height (default: "ready", or "empty" without data) */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
+  /** Show CSV and PNG download buttons (default false) */
   exportable?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -1008,19 +1024,31 @@ export function ScatterChart({ data, xKey, yKey, sizeKey, groupKey, labelKey, xL
 export interface RadarChartProps {
   /** One row per axis, e.g. [{ skill: "Speed", us: 8, them: 6 }] */
   data: Datum[];
+  /** Column with the name of each axis */
   axisKey: string;
+  /** Shapes to draw, one column of `data` each */
   series: ChartSeries[];
   /** Outer ring value; defaults to the largest value */
   max?: number;
+  /** Largest size in px (default 320); it shrinks to fit a narrower container */
   size?: number;
+  /** Number of rings (default 4) */
   levels?: number;
+  /** Turns a value into text for the tooltip and data table (default: compact, e.g. "4.2K") */
   valueFormat?: (v: number) => string;
+  /** Fill the shapes with a light tint (default true) */
   fill?: boolean;
+  /** Legend above the chart, shown with two or more series; clicking a series hides it (default true) */
   legend?: boolean;
+  /** Animate the shapes on first render (default true) */
   animate?: boolean;
+  /** Accessible name; it is not drawn on the chart */
   title?: string;
+  /** "loading", "empty" or "error" show a placeholder at the same height (default: "ready", or "empty" without data) */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -1107,16 +1135,25 @@ export function squarify(values: number[], x0: number, y0: number, w0: number, h
 }
 
 export interface TreemapProps {
+  /** Rows, one per tile, in any order; the largest tiles come first */
   data: Datum[];
+  /** Column with the name of the tile (default "label") */
   labelKey?: string;
+  /** Column with the size of the tile (default "value"); zero and negative values are not drawn */
   valueKey?: string;
   /** Per-tile colour column; otherwise the chart palette */
   colorKey?: string;
+  /** Height in px (default 300) */
   height?: number;
+  /** Turns a value into text (default: compact, e.g. "4.2K") */
   valueFormat?: (v: number) => string;
+  /** Accessible name; it is not drawn on the chart */
   title?: string;
+  /** "loading", "empty" or "error" show a placeholder at the same height (default: "ready", or "empty" without data) */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
+  /** Extra classes for the root element */
   className?: string;
 }
 
