@@ -1,17 +1,17 @@
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { LangContext } from "../utils/i18n";
+import { LangContext, useTr } from "../utils/i18n";
 import { cn } from "../utils/cn";
 import { Icon } from "../dashboard/icons";
 import { useDismiss } from "../dashboard/Overlays";
 import { Input, type InputProps } from "./Input";
 import {
-  cnicError, formatCnic, formatCurrency, formatGregorian, formatHijri, formatIban, formatLakh, formatNumber, formatPhone, hijriParts,
+  cnicError, defaultDigits, defaultDir, formatCnic, formatCurrency, formatGregorian, formatHijri, formatIban, formatLakh, formatNumber, formatPhone, hijriParts,
   isValidPhone, pkIbanError, PHONE_COUNTRIES, toDigits, toE164, weekStartFor,
   type CurrencyCode, type DigitStyle, type Lang, type PhoneCountry,
 } from "../utils/locale";
 
 /* ── Provider ─────────────────────────────────────────── */
-export type ScriptFont = "naskh" | "none";
+export type ScriptFont = "naskh" | "nastaliq" | "none";
 interface LocaleValue { lang: Lang; dir: "ltr" | "rtl"; digits: DigitStyle; region: string; currency: CurrencyCode }
 const LocaleContext = createContext<LocaleValue>({ lang: "en", dir: "ltr", digits: "latn", region: "PK", currency: "PKR" });
 export const useLocale = () => useContext(LocaleContext);
@@ -19,22 +19,24 @@ export const useLocale = () => useContext(LocaleContext);
 // Latin font first: it has no Arabic glyphs, so Arabic falls through to the script font and mixed text gets both.
 const FONTS: Record<Exclude<ScriptFont, "none">, { family: string; lineHeight: number }> = {
   naskh: { family: 'var(--ui-font-sans), "Noto Naskh Arabic", "Noto Sans Arabic", serif', lineHeight: 1.8 },
+  // Nastaliq is tall and slanted: it needs a much larger line height than Naskh
+  nastaliq: { family: 'var(--ui-font-sans), "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", serif', lineHeight: 2.2 },
 };
 
 export interface LocaleProviderProps {
   lang?: Lang;
-  /** Defaults to rtl for ar */ dir?: "ltr" | "rtl";
-  /** Digits for formatted numbers. Defaults: arab for ar, latn for the rest. */ digits?: DigitStyle;
+  /** Defaults to rtl for ar and ur */ dir?: "ltr" | "rtl";
+  /** Digits for formatted numbers. Defaults: arab (٠١٢) for ar, arabext (۰۱۲) for ur, latn for the rest. */ digits?: DigitStyle;
   /** Region for week start and phone defaults (PK, IN, AE, SA…) */ region?: string;
   currency?: CurrencyCode;
-  /** Script typography. Default: naskh for ar. Load the font yourself (see docs). */ font?: ScriptFont;
+  /** Script typography. Default: naskh for ar, nastaliq for ur. Load the font yourself (see docs). */ font?: ScriptFont;
   className?: string;
   children: ReactNode;
 }
-/** Sets lang, dir, digits and Arabic typography for everything inside. */
+/** Sets lang, dir, digits and Arabic-script typography for everything inside. */
 export function LocaleProvider({ lang = "en", dir, digits, region = "PK", currency = "PKR", font, className, children }: LocaleProviderProps) {
-  const value = useMemo<LocaleValue>(() => ({ lang, dir: dir ?? (lang === "ar" ? "rtl" : "ltr"), digits: digits ?? (lang === "ar" ? "arab" : "latn"), region, currency }), [lang, dir, digits, region, currency]);
-  const f = font ?? (lang === "ar" ? "naskh" : "none");
+  const value = useMemo<LocaleValue>(() => ({ lang, dir: dir ?? defaultDir(lang), digits: digits ?? defaultDigits(lang), region, currency }), [lang, dir, digits, region, currency]);
+  const f = font ?? (lang === "ur" ? "nastaliq" : lang === "ar" ? "naskh" : "none");
   const style: CSSProperties | undefined = f === "none" ? undefined : { fontFamily: FONTS[f].family, lineHeight: FONTS[f].lineHeight };
   return <LocaleContext.Provider value={value}><LangContext.Provider value={lang}><div lang={lang} dir={value.dir} style={style} className={className}>{children}</div></LangContext.Provider></LocaleContext.Provider>;
 }
@@ -133,11 +135,6 @@ function monthDays(anchor: Date, kind: CalendarKind): Date[] {
   return out;
 }
 
-const T = {
-  en: { gregorian: "Gregorian", hijri: "Hijri", prev: "Previous month", next: "Next month", choose: "Select date", today: "Today", clear: "Clear" },
-  ar: { gregorian: "ميلادي", hijri: "هجري", prev: "الشهر السابق", next: "الشهر التالي", choose: "اختر التاريخ", today: "اليوم", clear: "مسح" },
-};
-
 export interface HijriDatePickerProps {
   value?: Date | null; defaultValue?: Date | null; onChange?: (date: Date | null) => void;
   /** Calendar shown first; users can switch */ calendar?: CalendarKind;
@@ -149,7 +146,8 @@ export interface HijriDatePickerProps {
 }
 /** Date picker with a Gregorian / Hijri (Umm al-Qura) toggle; every day shows both dates. Arrow keys, PageUp/Down, Home/End. */
 export function HijriDatePicker({ value, defaultValue = null, onChange, calendar = "gregorian", weekStartsOn, minDate, maxDate, disabledDate, label, placeholder, disabled, inline, className }: HijriDatePickerProps) {
-  const l = useLocale(), t = T[l.lang as keyof typeof T] ?? T.en, rtl = l.dir === "rtl";
+  const l = useLocale(), tr = useTr(), rtl = l.dir === "rtl";
+  const t = { gregorian: tr("Gregorian"), hijri: tr("Hijri"), prev: tr("Previous month"), next: tr("Next month"), choose: tr("Select date"), today: tr("Today"), clear: tr("Clear") };
   const ws = weekStartsOn ?? weekStartFor(l.region);
   const [inner, setInner] = useState<Date | null>(value ?? defaultValue);
   useEffect(() => { if (value !== undefined) setInner(value); }, [value]);
@@ -193,7 +191,7 @@ export function HijriDatePicker({ value, defaultValue = null, onChange, calendar
 
   const cal = (
     <div className="w-[19rem] space-y-2" role="dialog" aria-modal={inline ? undefined : false} aria-labelledby={headId}>
-      <div role="radiogroup" aria-label="Calendar" className="grid grid-cols-2 gap-1 rounded-[var(--ui-radius)] bg-zinc-100 p-1 text-xs dark:bg-zinc-800">
+      <div role="radiogroup" aria-label={tr("Calendar")} className="grid grid-cols-2 gap-1 rounded-[var(--ui-radius)] bg-zinc-100 p-1 text-xs dark:bg-zinc-800">
         {(["gregorian", "hijri"] as const).map((k) => (
           <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)}
             className={cn("rounded-[calc(var(--ui-radius)-2px)] py-1 font-medium focus-visible:outline-2 focus-visible:outline-primary", kind === k ? "bg-white shadow-sm dark:bg-zinc-900" : "text-zinc-500")}>{t[k]}</button>

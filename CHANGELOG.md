@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0 (2026-12-28)
+
+- **Urdu, built in.** `<LocaleProvider lang="ur">` sets `dir="rtl"`, Urdu digits (۱۲۳, `arabext`) and the new `font="nastaliq"` (Noto Nastaliq Urdu; load it in your app), and every component shows its built-in text in Urdu. `formatLakh` says لاکھ / کروڑ in Urdu and लाख / करोड़ in Hindi. Set `digits="latn"` if you prefer 123.
+- Built-in text now covers Upload, Transfer, Cascader, Tree search, chart loading, filter search and the Hijri calendar in all 11 languages; these parts stayed in English before. The Hijri calendar was English and Arabic only.
+- New exports: `LANGS` (every supported language), `RTL_LANGS`, `defaultDir(lang)` and `defaultDigits(lang)`.
+- Tree: `moveTreeNode` no longer loses a node when it is dropped inside one of its own children, or on a key that does not exist; the tree comes back unchanged.
+
 ## 0.9.1 (2026-12-28)
 
 Community fixes from GitHub contributors (#6, #7, #8, #9):

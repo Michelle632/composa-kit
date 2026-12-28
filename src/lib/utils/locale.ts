@@ -1,7 +1,16 @@
 // South Asia & MENA helpers: digits, currency, lakh/crore, phone, CNIC, IBAN, Hijri. Intl-based, no dependencies.
 
 export type DigitStyle = "latn" | "arab" | "arabext"; // 0123 · ٠١٢٣ (Arabic) · ۰۱۲۳ (Persian)
-export type Lang = "en" | "ar" | "hi" | "es" | "pt" | "fr" | "de" | "id" | "tr" | "zh";
+/** Every language LocaleProvider supports, with built-in component text in each */
+export const LANGS = ["en", "ar", "ur", "hi", "es", "pt", "fr", "de", "id", "tr", "zh"] as const;
+export type Lang = (typeof LANGS)[number];
+
+/** Languages written right to left */
+export const RTL_LANGS: readonly Lang[] = ["ar", "ur"];
+/** rtl for Arabic and Urdu, ltr for the rest */
+export const defaultDir = (lang: string): "ltr" | "rtl" => (RTL_LANGS as readonly string[]).includes(lang.split("-")[0]) ? "rtl" : "ltr";
+/** Arabic digits (٠١٢) for ar, Persian/Urdu digits (۰۱۲) for ur, Latin for the rest */
+export const defaultDigits = (lang: string): DigitStyle => ({ ar: "arab", ur: "arabext" } as Record<string, DigitStyle>)[lang.split("-")[0]] ?? "latn";
 
 const ZERO: Record<DigitStyle, number> = { latn: 48, arab: 0x660, arabext: 0x6f0 };
 
@@ -20,7 +29,7 @@ export function formatNumber(n: number, { digits = "latn", grouping = "intl", de
   return toDigits(s, digits);
 }
 
-const UNITS: Partial<Record<Lang, { crore: string; lakh: string }>> = { en: { crore: "crore", lakh: "lakh" }, ar: { crore: "كرور", lakh: "لاك" } };
+const UNITS: Partial<Record<Lang, { crore: string; lakh: string }>> = { en: { crore: "crore", lakh: "lakh" }, ar: { crore: "كرور", lakh: "لاك" }, ur: { crore: "کروڑ", lakh: "لاکھ" }, hi: { crore: "करोड़", lakh: "लाख" } };
 /** 150000 → "1.5 lakh", 20000000 → "2 crore"; below a lakh it's a grouped number. */
 export function formatLakh(n: number, { lang = "en", digits = "latn" }: { lang?: Lang; digits?: DigitStyle } = {}): string {
   const abs = Math.abs(n), sign = n < 0 ? "-" : "";
@@ -43,7 +52,7 @@ export const CURRENCIES: Record<CurrencyCode, CurrencyInfo> = {
 export interface CurrencyOptions extends NumberOptions { lang?: Lang; /** "1.5 lakh" style for PKR/INR/BDT */ compact?: boolean }
 /** "Rs 1,50,000" · "₹2 crore" · "AED 1,250.00" · "١٬٢٥٠٫٠٠ د.إ" */
 export function formatCurrency(amount: number, code: CurrencyCode, { lang = "en", digits, grouping, decimals, compact }: CurrencyOptions = {}): string {
-  const c = CURRENCIES[code], d = digits ?? (lang === "ar" ? "arab" : "latn");
+  const c = CURRENCIES[code], d = digits ?? defaultDigits(lang);
   const num = compact && c.grouping === "indian" && Math.abs(amount) >= 1e5 ? formatLakh(amount, { lang, digits: d }) : formatNumber(amount, { digits: d, grouping: grouping ?? c.grouping, decimals: decimals ?? c.decimals });
   if (lang !== "en" && c.nativeAfter) return `${num} ${c.native}`;
   const sym = lang === "en" ? c.en : c.native;
@@ -126,11 +135,11 @@ export function hijriParts(date: Date): { day: number; month: number; year: numb
 }
 /** "15 Ramadan 1446 AH" · "١٥ رمضان ١٤٤٦ هـ" */
 export function formatHijri(date: Date, { lang = "en", digits, month = "long" }: { lang?: Lang; digits?: DigitStyle; month?: "long" | "short" | "numeric" } = {}): string {
-  const nu = digits ?? (lang === "ar" ? "arab" : "latn");
+  const nu = digits ?? defaultDigits(lang);
   return new Intl.DateTimeFormat(`${HIJRI_LOCALE(lang)}-u-ca-islamic-umalqura-nu-${nu}`, { day: "numeric", month, year: "numeric" }).format(date);
 }
 export function formatGregorian(date: Date, { lang = "en", digits, month = "long" }: { lang?: Lang; digits?: DigitStyle; month?: "long" | "short" | "numeric" } = {}): string {
-  const nu = digits ?? (lang === "ar" ? "arab" : "latn");
+  const nu = digits ?? defaultDigits(lang);
   return new Intl.DateTimeFormat(`${lang === "en" ? "en-GB" : HIJRI_LOCALE(lang)}-u-ca-gregory-nu-${nu}`, { day: "numeric", month, year: "numeric" }).format(date);
 }
 
