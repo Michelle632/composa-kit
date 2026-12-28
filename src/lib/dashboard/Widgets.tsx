@@ -270,17 +270,27 @@ export function StatusTag({ tone = "neutral", children, dot = true, pulse = fals
 /* ─────────────────────────── Quick actions ─────────────────────────── */
 
 export interface QuickAction {
+  /** Name of the action; must be unique in the list, it is used as the key */
   label: string;
+  /** Icon name or node */
   icon: IconName | ReactNode;
+  /** Small text under the label */
   description?: string;
+  /** CSS color of the icon, and of the border in the "outline" variant (default: the primary color) */
   color?: string;
+  /** Renders the action as a link instead of a button */
   href?: string;
+  /** Called when the action is clicked */
   onClick?: () => void;
 }
 export interface QuickActionsProps {
+  /** Actions to show, in order */
   actions: QuickAction[];
+  /** "tiles" are cards (default), "outline" are cards with a colored border, "list" is one row per action */
   variant?: "tiles" | "list" | "outline";
+  /** Columns on wide screens, fewer on small ones (default 3); ignored by the "list" variant */
   columns?: 2 | 3 | 4 | 6;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -318,19 +328,29 @@ export function QuickActions({ actions, variant = "tiles", columns = 3, classNam
 /* ─────────────────────────── Activity feed / timeline ─────────────────────────── */
 
 export interface ActivityItem {
+  /** Unique id, used as the key */
   id: string | number;
+  /** Main text of the entry */
   title: ReactNode;
+  /** Small text under the title */
   description?: ReactNode;
+  /** Time label, shown as it is (e.g. "2h ago") */
   time: string;
+  /** Icon name or node (default "clock"); not shown when there is an `avatar` */
   icon?: IconName | ReactNode;
   /** Avatar initials or image URL instead of an icon */
   avatar?: string;
+  /** Color of the icon (default "neutral") */
   tone?: StatusTone;
+  /** Highlight the entry with a dot; only in the "notifications" variant */
   unread?: boolean;
 }
 export interface ActivityFeedProps {
+  /** Entries, in the order they are shown */
   items: ActivityItem[];
+  /** "timeline" joins the entries with a line (default), "list" separates them with dividers, "notifications" also marks the unread ones */
   variant?: "timeline" | "list" | "notifications";
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -372,12 +392,17 @@ export function ActivityFeed({ items, variant = "timeline", className }: Activit
 /* ─────────────────────────── Progress list / leaderboard ─────────────────────────── */
 
 export interface ProgressListItem {
+  /** Name of the row; must be unique in the list, it is used as the key */
   label: string;
+  /** Value shown on the right and drawn as the bar */
   value: number;
   /** Target or max; defaults to the largest value */
   max?: number;
+  /** Small text after the label */
   sublabel?: string;
+  /** Initials or other short text in a circle before the label */
   avatar?: string;
+  /** CSS color of the bar (default: the primary color) */
   color?: string;
 }
 export function ProgressList({ items, ranked = false, valueFormat = (v: number) => v.toLocaleString(), className }: { items: ProgressListItem[]; ranked?: boolean; valueFormat?: (v: number) => string; className?: string }) {
@@ -409,13 +434,19 @@ export function ProgressList({ items, ranked = false, valueFormat = (v: number) 
 /* ─────────────────────────── Empty state / result ─────────────────────────── */
 
 export interface EmptyStateProps {
+  /** Icon name or node (default "inbox") */
   icon?: IconName | ReactNode;
+  /** Heading, e.g. "No orders yet" */
   title: ReactNode;
+  /** Small text under the title */
   description?: ReactNode;
+  /** Buttons or links under the text */
   action?: ReactNode;
+  /** Vertical padding (default "md"); "sm" also makes the icon smaller */
   size?: "sm" | "md" | "lg";
   /** Dashed bordered box around it */
   bordered?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -435,10 +466,15 @@ export function EmptyState({ icon = "inbox", title, description, action, size = 
 }
 
 export interface ResultProps {
+  /** Sets the icon and its color; "404" and "403" show the number instead */
   status: "success" | "error" | "warning" | "info" | "404" | "403";
+  /** Heading of the screen */
   title: ReactNode;
+  /** Text under the title */
   description?: ReactNode;
+  /** Buttons or links under the text */
   action?: ReactNode;
+  /** Extra classes for the root element */
   className?: string;
 }
 const RESULT: Record<ResultProps["status"], { icon: IconName; cls: string; big?: string }> = {
@@ -470,7 +506,9 @@ export function Result({ status, title, description, action, className }: Result
 /* ─────────────────────────── Descriptions (key/value) ─────────────────────────── */
 
 export interface DescriptionItem {
+  /** Name of the field */
   label: ReactNode;
+  /** Value of the field */
   value: ReactNode;
   /** Take the full row */
   span?: boolean;
@@ -495,17 +533,25 @@ export function Descriptions({ items, columns = 2, bordered = false, title, clas
 /* ─────────────────────────── Accordion ─────────────────────────── */
 
 export interface AccordionItem {
+  /** Unique id of the panel, used by `defaultOpen` */
   value: string;
+  /** Text of the header button */
   title: ReactNode;
+  /** Content of the panel */
   content: ReactNode;
+  /** Icon name, shown before the title */
   icon?: IconName;
 }
 export interface AccordionProps {
+  /** Panels, in order */
   items: AccordionItem[];
   /** Allow several panels open at once */
   multiple?: boolean;
+  /** `value`s of the panels open at first (default none) */
   defaultOpen?: string[];
+  /** "bordered" is one box (default), "separated" is one box per panel, "ghost" has dividers only */
   variant?: "bordered" | "separated" | "ghost";
+  /** Extra classes for the root element */
   className?: string;
 }
 
