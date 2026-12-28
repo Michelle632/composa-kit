@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLocale } from "../components/Locale";
 import { cn } from "../utils/cn";
+import { formatTrend } from "../utils/locale";
 import { Icon, renderIcon, type IconName } from "./icons";
 import { Sparkline } from "./Charts";
 import { Skeleton } from "./Loaders";
@@ -57,6 +59,7 @@ export interface TrendBadgeProps {
 }
 
 export function TrendBadge({ value, invert = false, variant = "soft", className }: TrendBadgeProps) {
+  const { lang, digits } = useLocale();
   const up = value > 0, flat = value === 0;
   const good = flat ? null : up !== invert;
   return (
@@ -65,7 +68,7 @@ export function TrendBadge({ value, invert = false, variant = "soft", className 
       good === null ? "text-zinc-500" : good ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400",
       variant === "soft" && (good === null ? "bg-zinc-100 dark:bg-zinc-800" : good ? "bg-emerald-500/10" : "bg-red-500/10"), className)}>
       {!flat && <Icon name={up ? "arrowUp" : "arrowDown"} size={12} strokeWidth={2.5} />}
-      {Math.abs(value).toFixed(Math.abs(value) < 10 ? 1 : 0)}%
+      {formatTrend(value, { lang, digits })}
     </span>
   );
 }
