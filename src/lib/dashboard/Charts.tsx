@@ -1160,23 +1160,39 @@ export function Treemap({ data, labelKey = "label", valueKey = "value", colorKey
 export interface CandlestickChartProps {
   /** Rows with open, high, low and close (and optional volume) */
   data: Datum[];
+  /** Column with the x axis labels (default "date") */
   xKey?: string;
+  /** Column with the opening price (default "open") */
   openKey?: string;
+  /** Column with the highest price (default "high") */
   highKey?: string;
+  /** Column with the lowest price (default "low") */
   lowKey?: string;
+  /** Column with the closing price (default "close") */
   closeKey?: string;
   /** Volume bars along the bottom */
   volumeKey?: string;
+  /** Height of the plot in px, volume bars included (default 300) */
   height?: number;
+  /** Turns a price into text for the axis, tooltip and data table (default: compact, e.g. "4.2K") */
   yFormat?: (v: number) => string;
+  /** CSS color of candles that close at or above the open, drawn hollow (default "#10b981") */
   upColor?: string;
+  /** CSS color of candles that close below the open, drawn solid (default "#ef4444") */
   downColor?: string;
+  /** Horizontal price lines, e.g. a target */
   refLines?: RefLine[];
+  /** Fade the candles in on first render (default true) */
   animate?: boolean;
+  /** Accessible name; it is not drawn on the chart */
   title?: string;
+  /** "loading", "empty" or "error" show a placeholder at the same height (default: "ready", or "empty" without data) */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
+  /** Show CSV and PNG download buttons (default false) */
   exportable?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -1263,20 +1279,29 @@ export function CandlestickChart({ data, xKey = "date", openKey = "open", highKe
 
 export interface GaugeBand { to: number; color: string; label?: string }
 export interface GaugeProps {
+  /** Current value; the arc and needle stop at `min` and `max` */
   value: number;
+  /** Value at the left end (default 0) */
   min?: number;
+  /** Value at the right end (default 100) */
   max?: number;
   /** Coloured ranges in order, e.g. [{ to: 50, color: "#ef4444", label: "Poor" }, …]. The value arc takes its band's colour */
   bands?: GaugeBand[];
   /** Goal marker across the arc */
   target?: number;
+  /** Width in px (default 220) */
   size?: number;
+  /** Width of the arc in px (default 16) */
   thickness?: number;
   /** What is measured, e.g. "CPU load"; also the accessible name */
   label?: string;
+  /** Turns the value, `min`, `max` and `target` into text (default `toLocaleString`) */
   valueFormat?: (v: number) => string;
+  /** Show the needle (default true) */
   needle?: boolean;
+  /** Move the needle smoothly when the value changes (default true) */
   animate?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -1320,14 +1345,23 @@ export function Gauge({ value, min = 0, max = 100, bands, target, size = 220, th
 export interface SankeyNode { id: string; label?: string; color?: string }
 export interface SankeyLink { source: string; target: string; value: number }
 export interface SankeyChartProps {
+  /** Stages; each one is placed in a column by its longest path from a source */
   nodes: SankeyNode[];
+  /** Flows between two node ids; links to unknown ids, to the same node or without a positive value are left out */
   links: SankeyLink[];
+  /** Height of the plot in px (default 320) */
   height?: number;
+  /** Width of the node bars in px (default 12) */
   nodeWidth?: number;
+  /** Turns an amount into text (default: compact, e.g. "4.2K") */
   valueFormat?: (v: number) => string;
+  /** Accessible name; it is not drawn on the chart */
   title?: string;
+  /** "loading", "empty" or "error" show a placeholder at the same height (default: "ready", or "empty" without flows) */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -1409,13 +1443,17 @@ export function SankeyChart({ nodes, links, height = 320, nodeWidth = 12, valueF
 /* ─────────────────────────── Gantt ─────────────────────────── */
 
 export interface GanttTask {
+  /** Unique id, used by `dependsOn` */
   id: string;
+  /** Name of the task */
   label: string;
   /** "2026-06-01" or a Date; the end day is included */
   start: string | Date;
+  /** Last day of the task */
   end: string | Date;
   /** 0 to 1 */
   progress?: number;
+  /** CSS color (default: the color of its `group`) */
   color?: string;
   /** Ids of tasks that must finish first (drawn as arrows) */
   dependsOn?: string[];
@@ -1425,15 +1463,23 @@ export interface GanttTask {
   group?: string;
 }
 export interface GanttChartProps {
+  /** Tasks, one per row in this order */
   tasks: GanttTask[];
+  /** Height of each row in px (default 36) */
   rowHeight?: number;
+  /** Width of the task name column in px (default 150) */
   labelWidth?: number;
   /** Day for the "Today" line and overdue check; false hides it */
   today?: string | Date | false;
+  /** Locale of the dates (default: the one of the browser) */
   locale?: string;
+  /** Accessible name; it is not drawn on the chart */
   title?: string;
+  /** "loading", "empty" or "error" show a placeholder at the same height (default: "ready", or "empty" without tasks) */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
+  /** Extra classes for the root element */
   className?: string;
 }
 
