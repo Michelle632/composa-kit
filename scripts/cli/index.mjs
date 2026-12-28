@@ -22,6 +22,13 @@ const semverGt = (a, b) => { const x = a.split(".").map(Number), y = b.split("."
 const color = (code) => (s) => (process.stdout.isTTY && !process.env.NO_COLOR ? `\x1b[${code}m${s}\x1b[0m` : s);
 const c = { red: color(31), green: color(32), yellow: color(33), cyan: color(36), dim: color(2), bold: color(1) };
 
+/** One quiet line after a first install or a new project. Only in a real terminal: never in CI, pipes or tests.
+ *  COMPOSA_NO_STAR=1 turns it off. */
+export const STAR_REPO = "https://github.com/malik-mueez/composa-kit";
+export function starHint(ctx, { interactive = process.stdout.isTTY && !process.env.CI && !process.env.COMPOSA_NO_STAR } = {}) {
+  if (interactive) ctx.log(c.dim(`\n⭐ Composa is free and open source. If it helps, a star helps others find it: ${STAR_REPO}`));
+}
+
 /** Context: cwd, fetch and log are swappable for tests. */
 export function context({ cwd = process.cwd(), fetchImpl = globalThis.fetch, log = console.log, registry, gitDirty } = {}) {
   const cfg = readJson(join(cwd, CONFIG), null);
@@ -85,6 +92,7 @@ export function init(ctx, { dir, force, ai } = {}) {
 export async function add(ctx, names, { force } = {}) {
   if (!ctx.cfg) init(ctx);
   const lockPath = join(ctx.cwd, LOCK), lock = readJson(lockPath, { lockfileVersion: 1, components: {} });
+  const first = !Object.keys(lock.components).length;
   const seen = new Set();
   const one = async (name) => {
     if (seen.has(name)) return;
@@ -108,6 +116,7 @@ export async function add(ctx, names, { force } = {}) {
   };
   for (const n of names) await one(n);
   writeJson(lockPath, lock);
+  if (first) starHint(ctx);
   return lock;
 }
 
@@ -221,7 +230,7 @@ export async function main(argv = process.argv.slice(2), opts = {}) {
   try {
     switch (cmd) {
       case "mcp": { const [{ runMcp }, { SITE_URL }] = await Promise.all([import("./mcp.mjs"), import("../../site.config.js")]); return await runMcp({ site: SITE_URL }); }
-      case "create": { const { create } = await import("./create.mjs"); const { version } = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")); const { SITE_URL } = await import("../../site.config.js"); return await create(ctx, names[0], { template: flags.template, version, force: flags.force, license: flags.license, site: process.env.COMPOSA_SITE ?? SITE_URL, fetchImpl: opts.fetchImpl ?? globalThis.fetch }); }
+      case "create": { const { create } = await import("./create.mjs"); const { version } = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")); const { SITE_URL } = await import("../../site.config.js"); return await create(ctx, names[0], { template: flags.template, version, force: flags.force, license: flags.license, site: process.env.COMPOSA_SITE ?? SITE_URL, fetchImpl: opts.fetchImpl ?? globalThis.fetch }).then((r) => (starHint(ctx), r)); }
       case "migrate": { const { migrate } = await import("./migrate.mjs"); return migrate(ctx, names[0], names.slice(1), flags); }
       case "init": return init(ctx, flags);
       case "add": if (!names.length) throw new Error("Usage: composa-kit add <name...>"); return await add(ctx, names, flags);

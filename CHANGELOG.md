@@ -2,7 +2,12 @@
 
 ## Unreleased
 
-- Drawer: `side="start"` and `side="end"` follow the reading direction for both placement and animation. The default is still `"right"`.
+- Drawer: `side="start"` and `side="end"` follow the reading direction for both placement and animation. The default is still `"right"` (#45, thanks @Rohit-o9j).
+- Upload: the file size unit is written in the active language, for example ٤٦٠ كيلوبايت in Arabic and 1,2 Mo in French. English keeps B / KB / MB (#35, thanks @pkray2012).
+- PortalSidebar and DatePicker: screen-reader labels (Logout, Close menu, Clear, Previous, Next, Hour, Minute) follow the active language (#34, #46, thanks @imanhaikal).
+- Prop descriptions in editor hints for widgets, filters, form controls, navigation and charts (#36 to #44, thanks @devkappiushon).
+- CLI: after the first `add` in a project, and after `create`, one quiet line links to the GitHub repo. Only in a real terminal: never in CI, pipes or scripts. `COMPOSA_NO_STAR=1` turns it off.
+- Overlays: prop descriptions for DropdownMenu and Tooltip in editor hints (#33, thanks @SassDude).
 
 ## 0.10.1 (2026-12-28)
 

@@ -5,7 +5,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { merge3, splitLines as S } from "../scripts/cli/diff3.mjs";
-import { add, context, diff, init, status, update } from "../scripts/cli/index.mjs";
+import { add, context, diff, init, starHint, status, update, STAR_REPO } from "../scripts/cli/index.mjs";
 
 test("merge3: one-sided, both-sided and identical changes", () => {
   const base = S("a\nb\nc\nd\ne");
@@ -130,4 +130,13 @@ test("init --ai writes Cursor rules and VS Code MCP config", async () => {
     assert.match(readFileSync(join(dir, ".cursor/rules/composa.mdc"), "utf8"), /composa-kit/);
     assert.deepEqual(JSON.parse(readFileSync(join(dir, ".vscode/mcp.json"), "utf8")).servers.composa.args, ["-y", "composa-kit", "mcp"]);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("star hint: one line in a real terminal, silent otherwise", () => {
+  const lines = [];
+  starHint({ log: (s) => lines.push(s) }, { interactive: true });
+  assert.equal(lines.length, 1);
+  assert.ok(lines[0].includes(STAR_REPO));
+  starHint({ log: (s) => lines.push(s) }, { interactive: false });
+  assert.equal(lines.length, 1);
 });
