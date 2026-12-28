@@ -9,8 +9,11 @@ export const CHART_COLORS = ["var(--ui-primary)", "#0ea5e9", "#f59e0b", "#10b981
 
 export type Datum = Record<string, string | number>;
 export interface ChartSeries {
+  /** Column of `data` that holds this series */
   key: string;
+  /** Name in the legend and tooltip (default: the `key`) */
   label?: string;
+  /** CSS color (default: the next one from `CHART_COLORS`) */
   color?: string;
 }
 
@@ -261,17 +264,27 @@ function ChartFrame({ title, summary, live, status, height, onRetry, table, onKe
 /* ─────────────────────────── Line / Area ─────────────────────────── */
 
 export interface LineChartProps {
+  /** Rows, one per point on the x axis */
   data: Datum[];
+  /** Column with the x axis labels */
   xKey: string;
+  /** Lines to draw, one column of `data` each */
   series: ChartSeries[];
+  /** Height of the plot in px (default 260) */
   height?: number;
   /** Fill under each line with a fading gradient */
   area?: boolean;
+  /** Smooth the lines (default true); false draws straight segments */
   curved?: boolean;
+  /** Horizontal grid lines (default true) */
   grid?: boolean;
+  /** Mark every point, not only the active one (default false) */
   dots?: boolean;
+  /** Legend above the chart; clicking a series hides it (default true) */
   legend?: boolean;
+  /** Draw the lines on first render (default true) */
   animate?: boolean;
+  /** Turns a value into text for the axis, tooltip and data table (default: compact, e.g. "4.2K") */
   yFormat?: (v: number) => string;
   /** Accessible name; the summary sentence and hidden data table are generated for you */
   title?: string;
@@ -283,9 +296,11 @@ export interface LineChartProps {
   maxPoints?: number;
   /** loading / empty / error placeholders at the same height */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
   /** Show CSV and PNG download buttons */
   exportable?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -402,24 +417,39 @@ export function AreaChart(props: Omit<LineChartProps, "area">) {
 /* ─────────────────────────── Bar ─────────────────────────── */
 
 export interface BarChartProps {
+  /** Rows, one per category */
   data: Datum[];
+  /** Column with the category labels */
   xKey: string;
+  /** Bars to draw per category, one column of `data` each */
   series: ChartSeries[];
+  /** Height of the plot in px (default 260); a `horizontal` chart grows to fit its rows */
   height?: number;
+  /** Stack the series in one bar instead of placing them side by side (default false) */
   stacked?: boolean;
   /** Bars grow left-to-right with category labels on the left */
   horizontal?: boolean;
+  /** Grid lines along the value axis (default true) */
   grid?: boolean;
+  /** Legend above the chart, shown with two or more series; clicking a series hides it (default true) */
   legend?: boolean;
+  /** Grow the bars on first render (default true) */
   animate?: boolean;
+  /** Corner radius of the bars in px (default 4); not used when `stacked` */
   radius?: number;
+  /** Turns a value into text for the axis, tooltip and data table (default: compact, e.g. "4.2K") */
   yFormat?: (v: number) => string;
+  /** Accessible name; it is not drawn on the chart */
   title?: string;
   /** Target lines (vertical bars only) */
   refLines?: RefLine[];
+  /** "loading", "empty" or "error" show a placeholder at the same height (default: "ready", or "empty" without data) */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
+  /** Show CSV and PNG download buttons (default false) */
   exportable?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -525,23 +555,37 @@ export function BarChart({ data, xKey, series, height = 260, stacked = false, ho
 /* ─────────────────────────── Combo (bars + line, optional second axis) ─────────────────────────── */
 
 export interface ComboChartProps {
+  /** Rows, one per category */
   data: Datum[];
+  /** Column with the x axis labels */
   xKey: string;
   /** Drawn as bars on the left axis */
   bars: ChartSeries[];
   /** Drawn as lines; on a second (right) axis when `dualAxis` */
   lines: ChartSeries[];
+  /** Give the lines their own axis on the right (default false) */
   dualAxis?: boolean;
+  /** Height of the plot in px (default 280) */
   height?: number;
+  /** Legend above the chart; clicking a series hides it (default true) */
   legend?: boolean;
+  /** Animate the bars and lines on first render (default true) */
   animate?: boolean;
+  /** Turns a value of the left axis into text (default: compact, e.g. "4.2K") */
   yFormat?: (v: number) => string;
+  /** Turns a value of the `lines` into text for the right axis and tooltip (default: `yFormat`) */
   y2Format?: (v: number) => string;
+  /** Accessible name; it is not drawn on the chart */
   title?: string;
+  /** Target or threshold lines, measured on the left axis */
   refLines?: RefLine[];
+  /** "loading", "empty" or "error" show a placeholder at the same height (default: "ready", or "empty" without data) */
   status?: ChartStatus;
+  /** Adds a Retry button to the "error" state and is called when it is clicked */
   onRetry?: () => void;
+  /** Show CSV and PNG download buttons (default false) */
   exportable?: boolean;
+  /** Extra classes for the root element */
   className?: string;
 }
 
