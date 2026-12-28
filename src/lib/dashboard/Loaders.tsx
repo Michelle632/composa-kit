@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useMemo, type CSSProperties, type ReactNode } from "react";
+import { useLocale } from "../components/Locale";
 import { useTr } from "../utils/i18n";
 import { cn } from "../utils/cn";
 
@@ -233,14 +234,17 @@ const BAR_H = { xs: "h-1", sm: "h-1.5", md: "h-2.5", lg: "h-4" };
 const TONE = { primary: "bg-primary", success: "bg-emerald-500", warning: "bg-amber-500", danger: "bg-red-500" };
 
 export function ProgressBar({ value, label, showValue = true, size = "sm", tone = "primary", striped = false, className }: ProgressBarProps) {
+  const { lang, digits } = useLocale();
+  const percent = useMemo(() => new Intl.NumberFormat(lang, { style: "percent", numberingSystem: digits }), [lang, digits]);
   const indeterminate = value === undefined;
   const v = Math.max(0, Math.min(100, value ?? 0));
+  const rounded = Math.round(v);
   return (
     <div className={cn("w-full", className)}>
       {(label || (showValue && !indeterminate)) && (
         <div className="mb-1.5 flex justify-between text-xs">
           <span className="font-medium text-zinc-700 dark:text-zinc-300">{label}</span>
-          {showValue && !indeterminate && <span className="text-zinc-500 tabular-nums">{Math.round(v)}%</span>}
+          {showValue && !indeterminate && <span className="text-zinc-500 tabular-nums">{percent.format(rounded / 100)}</span>}
         </div>
       )}
       <div
@@ -248,7 +252,7 @@ export function ProgressBar({ value, label, showValue = true, size = "sm", tone 
         aria-label={label}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-valuenow={indeterminate ? undefined : Math.round(v)}
+        aria-valuenow={indeterminate ? undefined : rounded}
         className={cn("relative w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800", BAR_H[size])}
       >
         <div
