@@ -1,7 +1,7 @@
 // Run: npm test. South Asia & MENA kit helpers.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { applyMask, cnicError, formatCnic, formatCurrency, formatHijri, formatIban, formatLakh, formatNumber, formatPhone, fromDigits, hijriParts, isValidPhone, pkIbanError, toDigits, toE164, weekStartFor } from "../src/lib/utils/locale.ts";
+import { applyMask, cnicError, formatCnic, formatCurrency, formatHijri, formatIban, formatLakh, formatNumber, formatPhone, formatTrend, fromDigits, hijriParts, isValidPhone, pkIbanError, toDigits, toE164, weekStartFor } from "../src/lib/utils/locale.ts";
 
 test("digit styles round-trip", () => {
   assert.equal(toDigits("1,234.5", "arab"), "١٬٢٣٤٫٥");
@@ -16,6 +16,18 @@ test("lakh/crore grouping and compact", () => {
   assert.equal(formatLakh(20000000), "2 crore");
   assert.equal(formatLakh(25000), "25,000");
   assert.equal(formatLakh(250000, { digits: "arabext" }), "۲٫۵ lakh");
+});
+
+test("trend percentages use the locale's digits", () => {
+  assert.equal(formatTrend(9.4, { lang: "ar", digits: "arab" }).replace(/\u061c/g, ""), "٩٫٤٪");
+  assert.equal(formatTrend(12.5, { lang: "ar", digits: "arab" }).replace(/\u061c/g, ""), "١٣٪");
+  assert.equal(formatTrend(3, { lang: "ur", digits: "latn" }).replace(/\u200e/g, ""), "3.0%");
+});
+
+test("trend percentages read as before without a locale", () => {
+  for (const v of [0, 0.04, -3, 1.45, 2.25, 9.94, 9.96, 10, 12.4, 12.5, -99.5, 1234.5]) {
+    assert.equal(formatTrend(v), `${Math.abs(v).toFixed(Math.abs(v) < 10 ? 1 : 0)}%`);
+  }
 });
 
 test("currency symbols and placement", () => {

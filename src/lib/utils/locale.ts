@@ -29,6 +29,13 @@ export function formatNumber(n: number, { digits = "latn", grouping = "intl", de
   return toDigits(s, digits);
 }
 
+/** 12.5 → "13%", -3 → "3.0%": size of a percent change without its sign. One decimal below 10, none above. */
+export function formatTrend(value: number, { lang = "en", digits = "latn" }: { lang?: Lang; digits?: DigitStyle } = {}): string {
+  const abs = Math.abs(value), decimals = abs < 10 ? 1 : 0;
+  return new Intl.NumberFormat(lang, { style: "percent", numberingSystem: digits, minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: false })
+    .format(+abs.toFixed(decimals) / 100);
+}
+
 const UNITS: Partial<Record<Lang, { crore: string; lakh: string }>> = { en: { crore: "crore", lakh: "lakh" }, ar: { crore: "كرور", lakh: "لاك" }, ur: { crore: "کروڑ", lakh: "لاکھ" }, hi: { crore: "करोड़", lakh: "लाख" } };
 /** 150000 → "1.5 lakh", 20000000 → "2 crore"; below a lakh it's a grouped number. */
 export function formatLakh(n: number, { lang = "en", digits = "latn" }: { lang?: Lang; digits?: DigitStyle } = {}): string {
