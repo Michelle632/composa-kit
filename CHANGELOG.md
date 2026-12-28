@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Drawer: `side="start"` and `side="end"` follow the reading direction for both placement and animation. The default is still `"right"`.
+
 ## 0.10.1 (2026-12-28)
 
 Community fixes from GitHub contributors (#30, #31):

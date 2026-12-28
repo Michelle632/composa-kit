@@ -212,12 +212,13 @@ export function Modal({ open, onClose, title, description, children, footer, siz
 export interface DrawerProps {
   open: boolean;
   onClose: () => void;
-  side?: "right" | "left" | "bottom";
+  /** Logical start/end follow the reading direction. Defaults to the physical right edge. */
+  side?: "right" | "left" | "bottom" | "start" | "end";
   title?: ReactNode;
   description?: ReactNode;
   children?: ReactNode;
   footer?: ReactNode;
-  /** Width for left/right drawers (CSS length) */
+  /** Width for all non-bottom drawers (CSS length) */
   width?: string;
   className?: string;
 }
@@ -228,7 +229,13 @@ export function Drawer({ open, onClose, side = "right", title, description, chil
   const id = useId();
   useModal(open, ref, onClose);
   if (!open) return null;
-  const pos = { right: "inset-y-0 right-0 animate-[ui-slide-right_.25s_ease-out]", left: "inset-y-0 left-0 animate-[ui-slide-left_.25s_ease-out]", bottom: "inset-x-0 bottom-0 max-h-[85vh] rounded-t-2xl animate-[ui-slide-up_.25s_ease-out]" }[side];
+  const pos = {
+    right: "inset-y-0 right-0 animate-[ui-slide-right_.25s_ease-out]",
+    left: "inset-y-0 left-0 animate-[ui-slide-left_.25s_ease-out]",
+    start: "inset-y-0 start-0 animate-[ui-slide-left_.25s_ease-out] [&:dir(rtl)]:animate-[ui-slide-right_.25s_ease-out]",
+    end: "inset-y-0 end-0 animate-[ui-slide-right_.25s_ease-out] [&:dir(rtl)]:animate-[ui-slide-left_.25s_ease-out]",
+    bottom: "inset-x-0 bottom-0 max-h-[85vh] rounded-t-2xl animate-[ui-slide-up_.25s_ease-out]",
+  }[side];
   return (
     <div className="fixed inset-0 z-[100]">
       <div className="absolute inset-0 bg-zinc-950/40 motion-safe:animate-[ui-fade-in_.2s_ease-out]" onClick={onClose} />
