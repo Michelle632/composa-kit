@@ -9,13 +9,19 @@ import { Skeleton } from "./Loaders";
 /* ─────────────────────────── Animated number ─────────────────────────── */
 
 export interface AnimatedNumberProps {
+  /** Number to count to */
   value: number;
   /** ms */
   duration?: number;
+  /** `Intl.NumberFormat` options; without `maximumFractionDigits`, integers show no decimals and other numbers at most one */
   format?: Intl.NumberFormatOptions;
+  /** Locale used to format the number (default "en") */
   locale?: string;
+  /** Text right before the number, e.g. "$" */
   prefix?: string;
+  /** Text right after the number, e.g. "%" */
   suffix?: string;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -54,7 +60,9 @@ export interface TrendBadgeProps {
   value: number;
   /** Set when a drop is good (costs, churn, response time) */
   invert?: boolean;
+  /** "soft" is a tinted pill (default), "plain" is colored text only */
   variant?: "soft" | "plain";
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -77,27 +85,39 @@ export function TrendBadge({ value, invert = false, variant = "soft", className 
 
 export type StatCardVariant = "default" | "filled" | "gradient" | "outline" | "compact";
 export interface StatCardProps {
+  /** Name of the metric, above the value */
   label: string;
+  /** Main figure; a string is shown as it is, without the count-up */
   value: number | string;
+  /** Text right before the value, e.g. "$" */
   prefix?: string;
+  /** Text right after the value, e.g. "%" */
   suffix?: string;
   /** Percent change vs the comparison period */
   delta?: number;
   /** e.g. "vs last month" — say what the delta compares against */
   deltaLabel?: string;
+  /** Set when a drop is good (costs, churn): colors the delta the other way round, except in the "filled" and "gradient" variants */
   invertDelta?: boolean;
+  /** Icon name or node in the top corner */
   icon?: IconName | ReactNode;
   /** Small trend line at the bottom */
   trend?: number[];
+  /** Draw the trend as a line (default) or as bars */
   trendType?: "line" | "bar";
   /** Goal progress 0–100, shown as a thin bar */
   progress?: number;
+  /** Card style (default "default") */
   variant?: StatCardVariant;
   /** Accent color for icon, sparkline and the filled/gradient variants */
   accent?: string;
+  /** Count up to a numeric value (default true) */
   animate?: boolean;
+  /** Show a skeleton in place of the value and the delta */
   loading?: boolean;
+  /** Content under a divider at the bottom of the card */
   footer?: ReactNode;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -154,17 +174,25 @@ export function StatCard({ label, value, prefix = "", suffix = "", delta, deltaL
 /* ─────────────────────────── Widget (card with header) ─────────────────────────── */
 
 export interface WidgetProps {
+  /** Heading of the card */
   title?: ReactNode;
+  /** Small text under the title; the header only appears with `title` or `extra` */
   subtitle?: ReactNode;
+  /** Icon name or node before the title */
   icon?: IconName | ReactNode;
   /** Right side of the header: filters, segmented control, menu */
   extra?: ReactNode;
+  /** Content under a divider at the bottom of the card */
   footer?: ReactNode;
   /** Removes body padding (tables, maps, charts edge to edge) */
   flush?: boolean;
+  /** Show an indeterminate progress bar along the top edge; the content stays visible */
   loading?: boolean;
+  /** Body of the card */
   children?: ReactNode;
+  /** Extra classes for the root element */
   className?: string;
+  /** Extra classes for the body */
   bodyClassName?: string;
 }
 
@@ -194,11 +222,15 @@ export function Widget({ title, subtitle, icon, extra, footer, flush = false, lo
 /* ─────────────────────────── Section header ─────────────────────────── */
 
 export interface SectionHeaderProps {
+  /** Heading, rendered as an `h2` */
   title: ReactNode;
+  /** Small text under the title */
   description?: ReactNode;
+  /** Buttons or links on the right */
   actions?: ReactNode;
   /** "accent" draws a short colored bar under the title */
   variant?: "plain" | "accent" | "divider";
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -233,12 +265,17 @@ export function PageHeader({ title, description, breadcrumbs, actions, className
 
 export type StatusTone = "success" | "info" | "warning" | "danger" | "neutral" | "primary";
 export interface StatusTagProps {
+  /** Color of the tag (default "neutral") */
   tone?: StatusTone;
+  /** Text of the tag */
   children: ReactNode;
+  /** Show the status dot (default true) */
   dot?: boolean;
   /** Pulsing dot for live states ("Online", "Processing") */
   pulse?: boolean;
+  /** "soft" is tinted (default), "outline" has a border, "solid" is filled */
   variant?: "soft" | "outline" | "solid";
+  /** Extra classes for the root element */
   className?: string;
 }
 
