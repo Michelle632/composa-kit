@@ -60,6 +60,7 @@
   "scripts": {
     "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
     "typecheck": "tsc -p tsconfig.lib.json --noEmit",
+    "test": "node --experimental-strip-types --no-warnings --test \"tests/*.test.ts\" \"tests/*.test.mjs\"",
     "prepublishOnly": "npm run build:lib"
   },
   "peerDependencies": {
