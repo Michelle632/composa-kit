@@ -324,7 +324,7 @@ function Toast({ item, onClose }: { item: ToastItem; onClose: () => void }) {
           {item.action && <button type="button" onClick={() => { item.action!.onClick(); onClose(); }} className="mt-2 text-sm font-semibold text-primary hover:underline">{item.action.label}</button>}
         </div>
       </div>
-      <button type="button" onClick={onClose} aria-label="Dismiss" className="absolute top-3 right-3 rounded p-0.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"><Icon name="x" size={16} /></button>
+      <button type="button" onClick={onClose} aria-label="Dismiss" className="absolute top-3 end-3 rounded p-0.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"><Icon name="x" size={16} /></button>
       {duration > 0 && (
         <span className="ui-anim absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary/60"
           style={{ animation: `ui-shrink ${duration}ms linear forwards`, animationPlayState: paused ? "paused" : "running" }} />
