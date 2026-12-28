@@ -628,20 +628,31 @@ export function ComboChart({ data, xKey, bars, lines, dualAxis = false, height =
 /* ─────────────────────────── Donut / Pie / Semi ─────────────────────────── */
 
 export interface DonutDatum {
+  /** Name of the slice; must be unique, it is used as the key */
   label: string;
+  /** Size of the slice */
   value: number;
+  /** CSS color (default: the next one from `CHART_COLORS`) */
   color?: string;
 }
 export interface DonutChartProps {
+  /** Slices, drawn clockwise in this order */
   data: DonutDatum[];
+  /** "donut" is a ring (default), "pie" is a full circle, "semi" is a half ring */
   variant?: "donut" | "pie" | "semi";
+  /** Diameter in px (default 200) */
   size?: number;
+  /** Width of the ring in px (default 22); not used by "pie" */
   thickness?: number;
   /** Caption shown in the middle (donut/semi) */
   label?: string;
+  /** Legend with the share of each slice (default true) */
   legend?: boolean;
+  /** Draw the slices on first render (default true) */
   animate?: boolean;
+  /** Turns the value in the middle into text (default `toLocaleString`) */
   valueFormat?: (v: number) => string;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -711,12 +722,17 @@ export function DonutChart({ data, variant = "donut", size = 200, thickness = 22
 /* ─────────────────────────── Sparkline ─────────────────────────── */
 
 export interface SparklineProps {
+  /** Values, oldest first */
   data: number[];
+  /** CSS color (default: the primary color) */
   color?: string;
+  /** Height in px (default 36); the width fills the container */
   height?: number;
+  /** Fill under the line (default true); not used by "bar" */
   area?: boolean;
   /** "line" or tiny "bar" columns */
   type?: "line" | "bar";
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -751,13 +767,19 @@ export function Sparkline({ data, color = "var(--ui-primary)", height = 36, area
 export interface ProgressRingProps {
   /** 0–100 */
   value: number;
+  /** Diameter in px (default 120) */
   size?: number;
+  /** Width of the ring in px (default 10) */
   thickness?: number;
+  /** CSS color of the filled part (default: the primary color) */
   color?: string;
   /** Half circle gauge instead of a full ring */
   semi?: boolean;
+  /** Small text under the percentage; a string is also the accessible name */
   label?: ReactNode;
+  /** Content for the middle, in place of the percentage and `label` */
   children?: ReactNode;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -791,11 +813,15 @@ export function ProgressRing({ value, size = 120, thickness = 10, color = "var(-
 export interface HeatmapProps {
   /** One value per day, oldest first; laid out as weeks (columns) × 7 days */
   data: number[];
+  /** CSS color of the highest level; lower levels are lighter mixes of it (default: the primary color) */
   color?: string;
+  /** Side of each cell in px (default 13) */
   cellSize?: number;
+  /** Show the "Less … More" scale (default true) */
   legend?: boolean;
   /** Text for a cell's tooltip */
   cellLabel?: (value: number, index: number) => string;
+  /** Extra classes for the root element */
   className?: string;
 }
 
@@ -824,13 +850,19 @@ export function Heatmap({ data, color = "var(--ui-primary)", cellSize = 13, lege
 /* ─────────────────────────── Funnel ─────────────────────────── */
 
 export interface FunnelStage {
+  /** Name of the stage; must be unique, it is used as the key */
   label: string;
+  /** Amount that reached the stage */
   value: number;
 }
 export interface FunnelChartProps {
+  /** Stages, first to last; the first one is the 100% bar */
   stages: FunnelStage[];
+  /** CSS color of the first bar; later bars get greyer (default: the primary color) */
   color?: string;
+  /** Turns the value inside a bar into text (default `toLocaleString`) */
   valueFormat?: (v: number) => string;
+  /** Extra classes for the root element */
   className?: string;
 }
 
