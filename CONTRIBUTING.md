@@ -42,6 +42,18 @@ Tests live in `tests/` and use Node's built-in test runner (`node:test` and `nod
 - **Typed.** Public props have TypeScript types and a one-line comment.
 - **Backwards compatible.** If a prop changes, keep the old one working and note it in `CHANGELOG.md`.
 
+## Add a new component
+
+Have a component the library doesn't have yet? Send it in. Good components ship on npm, get a live preview on composa.site, and you are credited in the changelog.
+
+1. **Propose it (optional):** open a [Component proposal](https://github.com/malik-mueez/composa-kit/issues/new?template=component_proposal.yml) issue. A quick yes saves you building something that already exists or is planned.
+2. **Build it as one file:** `src/lib/components/YourComponent.tsx`, following "What a good component change looks like" above. Start from the shape on [composa.site/docs/contribute](https://www.composa.site/docs/contribute).
+3. **Export it** from `src/lib/index.ts`: `export { YourComponent, type YourComponentProps } from "./components/YourComponent";`
+4. **Test the logic:** keep pure helpers in a `.ts` file next to it and add `tests/yourComponent.test.ts`.
+5. **Open a pull request** and fill in the "New component" part of the checklist. A screenshot or short GIF helps a lot.
+
+After it is merged, a maintainer adds the live preview to composa.site and ships it in the next release.
+
 ## Pull requests
 
 1. Fork the repo and make a branch.

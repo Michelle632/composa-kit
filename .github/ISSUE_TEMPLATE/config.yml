@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: How to add your component
+    url: https://www.composa.site/docs/contribute
+    about: The steps, the rules and a starter shape for sending your own component as a pull request.
   - name: Questions and showcase
     url: https://github.com/malik-mueez/composa-kit/discussions
     about: Ask how to do something, or share what you built with Composa.

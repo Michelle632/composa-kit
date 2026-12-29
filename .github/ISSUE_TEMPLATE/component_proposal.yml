@@ -1,0 +1,36 @@
+name: Component proposal
+description: Propose a new component you would like to build and add to Composa
+title: "[Component] "
+labels: ["component proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for wanting to add a component. A quick check here saves you building something that already exists or is planned.
+        The guide: https://github.com/malik-mueez/composa-kit/blob/main/CONTRIBUTING.md#add-a-new-component
+  - type: input
+    id: name
+    attributes:
+      label: Component name
+      placeholder: Rating
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What does it do, and where would you use it?
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Props you have in mind
+      render: tsx
+  - type: checkboxes
+    id: plan
+    attributes:
+      label: Before you start
+      options:
+        - label: I checked the component list on composa.site and it isn't there yet
+          required: true
+        - label: I would like to build it myself and open a pull request

@@ -102,6 +102,10 @@ Every component reads CSS variables from `theme.css`. Override them anywhere:
 
 Dark mode turns on when an ancestor has the `dark` class (`<html class="dark">`), or use `ThemeToggle` / `useTheme()`.
 
+## Add your component
+
+Built something useful? Send it as a pull request. Good components join the library, ship on npm, get a live preview on https://www.composa.site, and you get the credit in the changelog. See [Add a new component](CONTRIBUTING.md#add-a-new-component), or [propose one first](https://github.com/malik-mueez/composa-kit/issues/new?template=component_proposal.yml).
+
 ## Composa Pro
 
 Pro adds ready-made screens on top of this core: a 10,000-row DataGrid, advanced components (command palette, rich text editor, product tour, lightbox, mega menu, cookie banner), six dashboard templates and a theme customizer, apps (calendar, chat, kanban, email, file manager, invoice builder), an AI chat kit, auth, pricing, status, profile, invoice, FAQ, team, timeline, contact, blog and changelog pages (5 variants each), landing page templates, creative motion effects, and a Next.js starter. Preview them in the playground: https://www.composa.site
