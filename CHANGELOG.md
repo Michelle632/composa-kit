@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.0 (2026-12-29)
 
 - ToastProvider: `position` also takes `top-start`, `top-end`, `bottom-start` and `bottom-end`, which follow the reading direction. The default is still `"bottom-right"` (#48, thanks @Nitjsefnie-OSC).
 - PortalSidebar: half the size (10.3 kB gzip, was 21.0 kB). It carries its own two translated labels instead of loading the full translation table.
