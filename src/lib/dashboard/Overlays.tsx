@@ -275,7 +275,8 @@ const ToastCtx = createContext<{ toast: (t: ToastOptions) => number; dismiss: (i
 
 export interface ToastProviderProps {
   children: ReactNode;
-  position?: "top-right" | "top-center" | "bottom-right" | "bottom-center" | "bottom-left";
+  /** Where toasts appear (default "bottom-right"). The start and end positions follow the reading direction; left and right never change sides */
+  position?: "top-right" | "top-center" | "bottom-right" | "bottom-center" | "bottom-left" | "top-start" | "top-end" | "bottom-start" | "bottom-end";
   /** Use absolute instead of fixed positioning, to keep toasts inside a container */
   contained?: boolean;
 }
@@ -286,6 +287,10 @@ const TOAST_POS = {
   "bottom-right": "bottom-4 right-4 items-end flex-col-reverse",
   "bottom-center": "bottom-4 left-1/2 -translate-x-1/2 items-center flex-col-reverse",
   "bottom-left": "bottom-4 left-4 items-start flex-col-reverse",
+  "top-start": "top-4 start-4 items-start",
+  "top-end": "top-4 end-4 items-end",
+  "bottom-start": "bottom-4 start-4 items-start flex-col-reverse",
+  "bottom-end": "bottom-4 end-4 items-end flex-col-reverse",
 };
 const TOAST_ICON: Record<ToastVariant, { icon?: IconName; cls: string }> = {
   default: { cls: "" },

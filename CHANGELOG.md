@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- ToastProvider: `position` also takes `top-start`, `top-end`, `bottom-start` and `bottom-end`, which follow the reading direction. The default is still `"bottom-right"`.
 - Drawer: `side="start"` and `side="end"` follow the reading direction for both placement and animation. The default is still `"right"` (#45, thanks @Rohit-o9j).
 - Upload: the file size unit is written in the active language, for example ٤٦٠ كيلوبايت in Arabic and 1,2 Mo in French. English keeps B / KB / MB (#35, thanks @pkray2012).
 - PortalSidebar and DatePicker: screen-reader labels (Logout, Close menu, Clear, Previous, Next, Hour, Minute) follow the active language (#34, #46, thanks @imanhaikal).
