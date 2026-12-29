@@ -1,13 +1,15 @@
 import { useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { Tr, useTr } from "../utils/i18n";
 import { cn } from "../utils/cn";
+import { downsample, linearFit, toCsv, type Datum } from "./chartData";
+
+export { downsample, linearFit, toCsv, type Datum } from "./chartData";
 
 /* ─────────────────────────── Shared helpers ─────────────────────────── */
 
 /** Default series colors: theme primary first, then hues that stay distinct in light and dark. */
 export const CHART_COLORS = ["var(--ui-primary)", "#0ea5e9", "#f59e0b", "#10b981", "#ec4899", "#8b5cf6", "#64748b"];
 
-export type Datum = Record<string, string | number>;
 export interface ChartSeries {
   /** Column of `data` that holds this series */
   key: string;
@@ -150,29 +152,6 @@ export function ChartPlaceholder({ status, height = 260, onRetry, emptyText = "N
   );
 }
 
-/** Largest-Triangle-Three-Buckets: keeps the visual shape of 10,000+ points while drawing `threshold` of them. */
-export function downsample<T extends Datum>(data: T[], key: string, threshold: number): T[] {
-  if (threshold >= data.length || threshold < 3) return data;
-  const out: T[] = [data[0]];
-  const every = (data.length - 2) / (threshold - 2);
-  let a = 0;
-  for (let i = 0; i < threshold - 2; i++) {
-    const s = Math.floor((i + 1) * every) + 1, e = Math.min(Math.floor((i + 2) * every) + 1, data.length);
-    let ax = 0, ay = 0;
-    for (let j = s; j < e; j++) { ax += j; ay += num(data[j], key); }
-    ax /= e - s; ay /= e - s;
-    const rs = Math.floor(i * every) + 1, re = Math.floor((i + 1) * every) + 1, py = num(data[a], key);
-    let max = -1, pick = rs;
-    for (let j = rs; j < re; j++) {
-      const area = Math.abs((a - ax) * (num(data[j], key) - py) - (a - j) * (ay - py));
-      if (area > max) { max = area; pick = j; }
-    }
-    out.push(data[pick]); a = pick;
-  }
-  out.push(data[data.length - 1]);
-  return out;
-}
-
 /** Numbers the South Asian way: `formatNumber(1250000, { lakh: true })` → "12,50,000";
  *  `{ lakh: true, compact: true }` → "12.5 Lakh"; `digits: "arabext"` → Persian digits ۱۲,۵۰,۰۰۰. */
 export function formatNumber(n: number, { lakh = false, compact = false, digits = "latn" }: { lakh?: boolean; compact?: boolean; digits?: "latn" | "arab" | "arabext" } = {}) {
@@ -184,12 +163,6 @@ export function formatNumber(n: number, { lakh = false, compact = false, digits 
   return f(v, "en", { maximumFractionDigits: 1 }) + unit;
 }
 
-/** CSV text for any rows of data. */
-export function toCsv(data: Datum[]) {
-  const keys = Object.keys(data[0] ?? {});
-  const q = (v: unknown) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
-  return [keys.join(","), ...data.map((d) => keys.map((k) => q(d[k])).join(","))].join("\n");
-}
 function saveAs(name: string, href: string) { const a = document.createElement("a"); a.href = href; a.download = name; a.click(); }
 export function downloadCsv(data: Datum[], name = "chart.csv") {
   const u = URL.createObjectURL(new Blob([toCsv(data)], { type: "text/csv" }));
@@ -980,16 +953,6 @@ export interface ScatterChartProps {
   className?: string;
 }
 
-/** Pearson correlation and least-squares fit (exported for tests). */
-export function linearFit(pts: [number, number][]) {
-  const n = pts.length;
-  if (n < 2) return { slope: 0, intercept: pts[0]?.[1] ?? 0, r: 0 };
-  const mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
-  let sxy = 0, sxx = 0, syy = 0;
-  for (const [x, y] of pts) { sxy += (x - mx) * (y - my); sxx += (x - mx) ** 2; syy += (y - my) ** 2; }
-  const slope = sxx ? sxy / sxx : 0;
-  return { slope, intercept: my - slope * mx, r: sxx && syy ? sxy / Math.sqrt(sxx * syy) : 0 };
-}
 const strength = (r: number) => { const a = Math.abs(r); return `${a >= 0.7 ? "strong" : a >= 0.4 ? "moderate" : a >= 0.2 ? "weak" : "no clear"} ${a >= 0.2 ? (r > 0 ? "positive" : "negative") + " " : ""}relationship (r = ${r.toFixed(2)})`; };
 
 export function ScatterChart({ data, xKey, yKey, sizeKey, groupKey, labelKey, xLabel, yLabel, height = 300, xFormat = formatCompact, yFormat = formatCompact, trendline = false, legend = true, animate = true, title, refLines = [], status, onRetry, exportable = false, className }: ScatterChartProps) {
