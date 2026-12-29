@@ -1,13 +1,12 @@
 // Built-in component text ("Search…", "No data", "Today"…) in 11 languages.
 // LocaleProvider sets the language; components pass their default English text through tr().
 // Text you pass yourself is shown as you wrote it (unless it is exactly one of these defaults).
-import { createContext, useContext } from "react";
+import { LangContext, useLang } from "./lang";
 
 /** More strings for one component, in the same shape: keys, and one "|"-separated line per language */
 export interface Messages { keys: string[]; lines: Record<string, string> }
 
-export const LangContext = createContext<string>("en");
-export const useLang = () => useContext(LangContext);
+export { LangContext, useLang };
 
 const KEYS = ["Search…", "No results", "Loading…", "Please select", "Type to search…", "No data", "Select date", "Select time", "Today", "Clear", "Previous", "Next", "Yes", "No", "Columns", "Clear all", "Clear filters", "Filter", "Select…", "No data for this period", "Signature", "Sign here", "Undo", "Close", "Loading", "Add a tag…", "Click to edit", "Copy code", "Total", "Done", "Play", "Pause", "Mute", "Unmute", "Seek", "Volume", "Playback speed", "Captions", "Full screen", "Spreadsheet", "Get started", "You're all set", "Every step is done. Nice work.", "steps left", "Hide checklist", "Retention by cohort", "Cohort", "People", "Average", "Month", "Week", "Before", "After", "Stories", "Swimlanes", "Unassigned", "Search cards…", "All labels", "Everyone", "Add card", "Reset board", "No cards yet", "Edit card", "Title", "Description", "Labels", "Assignee", "Due date", "Cancel", "Save", "Delete card", "Create event", "Resources", "Resource", "Drag to move", "cards", "Map", "map", "Arrow keys move the map, plus and minus zoom. Tab moves through the pins.", "places", "Zoom in", "Zoom out", "Show all places", "Hold Ctrl (⌘ on Mac) and scroll to zoom", "Places", "Copy", "Copied", "Remove", "No matches", "item moved to", "items moved to", "Selected", "Available", "Select all", "item", "items", "Search", "pages", "Previous page", "Next page", "Move to selected", "Move back", "Upload failed", "file type not allowed", "too many files", "Larger than", "file added", "files added", "removed", "Cancelled", "Retry", "upload progress", "File limit reached", "Drop files here or click to browse", "Up to", "files max", "Loading chart", "Clear search", "Calendar", "Gregorian", "Hijri", "Previous month", "Next month", "Logout", "Close menu", "Hour", "Minute"];
 const LINES: Record<string, string> = {
