@@ -3,6 +3,7 @@ import { useTr } from "../utils/i18n";
 import { cn } from "../utils/cn";
 import { Icon } from "../dashboard/icons";
 import { formatBytes, type FormatBytesOptions } from "./formatBytes";
+import { matchesAccept } from "./uploadUtils";
 import { useLocale } from "./Locale";
 
 /* Upload: drop zone + file list with real per-file progress, cancel, retry, remove,
@@ -55,14 +56,7 @@ export interface UploadProps {
 }
 
 export { formatBytes, type FormatBytesOptions };
-
-/** Does a file match an accept string like "image/*,.pdf"? */
-export function matchesAccept(file: { name: string; type: string }, accept?: string): boolean {
-  if (!accept) return true;
-  const name = file.name.toLowerCase(), type = file.type.toLowerCase();
-  return accept.split(",").map((a) => a.trim().toLowerCase()).filter(Boolean).some((a) =>
-    a.startsWith(".") ? name.endsWith(a) : a.endsWith("/*") ? type.startsWith(a.slice(0, -1)) : type === a);
-}
+export { matchesAccept } from "./uploadUtils";
 
 let seq = 0;
 const isImage = (f: { type: string }) => f.type.startsWith("image/");
